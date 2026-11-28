@@ -5,11 +5,9 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
 import ExploreTabs from '@/components/ExploreTabs';
-import AdminModal from '@/components/AdminModal';
 import { Home, Key, Building2, ArrowRight } from 'lucide-react';
 
 export default function HomePage() {
-  const [adminOpen, setAdminOpen] = useState(false);
   const [properties, setProperties] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -32,9 +30,8 @@ export default function HomePage() {
     fetchProperties();
   }, []);
 
-  const handleSearch = (criteria) => {
-    const targetId = 'explore-properties';
-    const el = document.getElementById(targetId);
+  const handleSearch = () => {
+    const el = document.getElementById('explore-properties');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
@@ -47,55 +44,62 @@ export default function HomePage() {
     {
       key: 'SALE',
       href: '/sale',
-      title: 'PROPERTIES FOR SALE',
+      mobileTitle: 'FOR SALE',
+      desktopTitle: 'PROPERTIES FOR SALE',
       subtitle: 'Luxury seafront apartments, penthouses & villas',
       icon: Home,
-      count: properties.filter(p => p.purpose === 'SALE').length
+      count: properties.filter((p) => p.purpose === 'SALE').length,
     },
     {
       key: 'RENT',
       href: '/rent',
-      title: 'PROPERTIES FOR RENT',
+      mobileTitle: 'FOR RENT',
+      desktopTitle: 'PROPERTIES FOR RENT',
       subtitle: 'Verified beachfront residential & corporate rentals',
       icon: Key,
-      count: properties.filter(p => p.purpose === 'RENT').length
+      count: properties.filter((p) => p.purpose === 'RENT').length,
     },
     {
       key: 'BOOKING',
       href: '/booking',
-      title: 'NEW PROJECTS & BOOKING',
+      mobileTitle: 'BOOKING',
+      desktopTitle: 'NEW PROJECTS & BOOKING',
       subtitle: 'Pre-launch towers & flexible installment plans',
       icon: Building2,
-      count: properties.filter(p => p.purpose === 'BOOKING').length
-    }
+      count: properties.filter((p) => p.purpose === 'BOOKING').length,
+    },
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900 font-sans">
-      <Navbar onLoginClick={() => setAdminOpen(true)} />
-      
-      {/* Hero Section Container */}
+    <div className="min-h-screen flex flex-col bg-white text-[#111111] font-sans selection:bg-[#B5121B] selection:text-white">
+      <Navbar />
+
       <div className="relative z-30 overflow-visible">
         <HeroSection onSearch={handleSearch} />
       </div>
 
-      {/* Tabs Container */}
       <div className="relative z-10">
         <ExploreTabs onSelectCategory={handleTabSelect} />
       </div>
 
-      {/* Explore Properties Section (Full Width Aligned) */}
-      <section id="explore-properties" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 w-full flex-1">
-        <div className="mb-5 sm:mb-7">
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-slate-950">
+      {/* Explore Properties Section */}
+      <section
+        id="explore-properties"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 w-full flex-1"
+      >
+        <div className="mb-6 sm:mb-8">
+          <span className="inline-block text-[11px] font-black uppercase tracking-widest text-white bg-[#B5121B] px-3 py-1 rounded-full mb-2">
+            Direct Inventory
+          </span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-[#111111]">
             Explore Properties
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1">
-            Select a category below to browse all verified listings on Emaar.pk
+          <p className="text-xs sm:text-sm text-[#444444] font-semibold mt-1">
+            Select a category below to browse all verified listings on EmaarKarachi.pk
           </p>
         </div>
 
-        <div className="space-y-3 sm:space-y-4">
+        <div className="space-y-4">
           {categoryCards.map((cat) => {
             const IconComponent = cat.icon;
 
@@ -103,50 +107,50 @@ export default function HomePage() {
               <Link
                 key={cat.key}
                 href={cat.href}
-                className="group block w-full bg-[#e8f1f8] hover:bg-[#dce9f5] border border-sky-200/80 hover:border-[#38bdf8] rounded-2xl p-3.5 sm:p-5 transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.99]"
+                style={{
+                  background: 'linear-gradient(135deg, #0D0D0D 0%, #1F080A 55%, #6E0B10 85%, #B5121B 100%)',
+                }}
+                className="group block w-full border border-[#B5121B]/45 hover:border-[#ff3b46] rounded-2xl p-4 sm:p-6 transition-all duration-200 shadow-lg hover:shadow-xl active:scale-[0.99]"
               >
                 <div className="flex items-center justify-between gap-3 sm:gap-5">
-                  
-                  {/* Left: Dark Slate Icon Box + Title & Subtitle */}
                   <div className="flex items-center gap-3.5 sm:gap-5 min-w-0">
-                    <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-[#0f172a] group-hover:bg-[#0284c7] flex items-center justify-center flex-shrink-0 shadow-sm transition-colors duration-200">
-                      <IconComponent className="w-5 h-5 sm:w-6 sm:h-6 text-[#38bdf8] group-hover:text-white transition-colors" strokeWidth={2} />
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white group-hover:bg-[#B5121B] flex items-center justify-center flex-shrink-0 shadow-md transition-colors duration-200">
+                      <IconComponent
+                        className="w-5 h-5 sm:w-6 sm:h-6 text-[#B5121B] group-hover:text-white transition-colors"
+                        strokeWidth={2.2}
+                      />
                     </div>
 
                     <div className="min-w-0">
-                      <h3 className="text-sm sm:text-lg md:text-xl font-black text-[#0f172a] group-hover:text-[#0284c7] tracking-tight uppercase truncate transition-colors">
-                        {cat.title}
+                      {/* Mobile Title */}
+                      <h3 className="sm:hidden text-base font-black text-white tracking-tight uppercase truncate">
+                        {cat.mobileTitle}
                       </h3>
-                      <p className="text-[11px] sm:text-sm text-slate-600 font-medium mt-0.5 line-clamp-1">
+                      {/* Desktop Title */}
+                      <h3 className="hidden sm:block text-lg md:text-xl font-black text-white tracking-tight uppercase truncate">
+                        {cat.desktopTitle}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-white/80 font-medium mt-0.5 line-clamp-1">
                         {cat.subtitle}
                       </p>
                     </div>
                   </div>
 
-                  {/* Right: Theme-matched Ads Count Pill + Arrow */}
                   <div className="flex items-center gap-2.5 sm:gap-4 flex-shrink-0">
-                    <span className="bg-[#0f172a] text-[#38bdf8] font-black text-[11px] sm:text-xs px-3 py-1 sm:px-4 sm:py-1.5 rounded-full uppercase tracking-wider shadow-sm whitespace-nowrap">
+                    <span className="bg-white text-[#B5121B] font-black text-[11px] sm:text-xs px-3 py-1.5 sm:px-4 sm:py-1.5 rounded-full uppercase tracking-wider shadow-sm whitespace-nowrap">
                       {loading ? '...' : `${cat.count} Ads`}
                     </span>
 
-                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/80 group-hover:bg-[#38bdf8] text-slate-700 group-hover:text-white flex items-center justify-center transition-all shadow-xs">
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/40 group-hover:bg-white text-white group-hover:text-[#B5121B] border border-white/20 flex items-center justify-center transition-all">
                       <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-0.5 transition-transform" />
                     </div>
                   </div>
-
                 </div>
               </Link>
             );
           })}
         </div>
       </section>
-
-      {/* Admin Modal */}
-      <AdminModal
-        isOpen={adminOpen}
-        onClose={() => setAdminOpen(false)}
-        onPropertyAdded={fetchProperties}
-      />
     </div>
   );
 }

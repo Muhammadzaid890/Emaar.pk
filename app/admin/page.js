@@ -11,28 +11,28 @@ import {
 } from 'lucide-react';
 
 export default function DashboardPage() {
-  // Auth State
   const [user, setUser] = useState(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
 
-  // Sidebar & Navigation Tabs ('OVERVIEW', 'ADS', 'POST_AD', 'LEADS', 'AGENTS', 'SETTINGS')
   const [activeTab, setActiveTab] = useState('OVERVIEW');
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
-  // Data States
   const [properties, setProperties] = useState([]);
   const [agents, setAgents] = useState([]);
   const [leads, setLeads] = useState([]);
   const [purposeFilter, setPurposeFilter] = useState('ALL');
 
-  // Post Ad Form State
+  const allTowers = Array.from(
+    new Set([...(EMAAR_TOWERS || []), 'Pearl Tower 3', 'Park Edge'])
+  );
+
   const [adForm, setAdForm] = useState({
     title: '',
     purpose: 'SALE',
-    tower_name: EMAAR_TOWERS[0] || 'The Views Tower 1',
+    tower_name: allTowers[0] || 'The Views Tower 1',
     unit_type: 'Apartments',
     price_pkr: '',
     down_payment: '',
@@ -49,7 +49,6 @@ export default function DashboardPage() {
   const [uploadingImg, setUploadingImg] = useState(false);
   const [submittingAd, setSubmittingAd] = useState(false);
 
-  // New Agent Form State (For Admin)
   const [agentForm, setAgentForm] = useState({
     name: '',
     email: '',
@@ -58,7 +57,6 @@ export default function DashboardPage() {
   });
   const [creatingAgent, setCreatingAgent] = useState(false);
 
-  // Profile Settings Form State
   const [profileForm, setProfileForm] = useState({
     name: '',
     phone: '',
@@ -68,14 +66,12 @@ export default function DashboardPage() {
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const [savingProfile, setSavingProfile] = useState(false);
 
-  // Toast Notification
   const [toast, setToast] = useState('');
   const showToast = (msg) => {
     setToast(msg);
     setTimeout(() => setToast(''), 3500);
   };
 
-  // Load Saved Session
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('emaar_portal_user');
@@ -96,7 +92,6 @@ export default function DashboardPage() {
     }
   }, []);
 
-  // Load Dashboard Data
   useEffect(() => {
     if (user) {
       fetchDashboardData();
@@ -141,7 +136,6 @@ export default function DashboardPage() {
     }
   };
 
-  // Login Handler
   const handleLogin = async (e) => {
     e.preventDefault();
     setAuthError('');
@@ -173,7 +167,6 @@ export default function DashboardPage() {
     setActiveTab('OVERVIEW');
   };
 
-  // Property Image Upload
   const handleImageUpload = async (e) => {
     const files = Array.from(e.target.files || []);
     if (files.length === 0) return;
@@ -198,7 +191,6 @@ export default function DashboardPage() {
     }
   };
 
-  // Profile Picture Upload
   const handleAvatarUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -219,7 +211,6 @@ export default function DashboardPage() {
     }
   };
 
-  // Save Profile Settings
   const handleSaveProfile = async (e) => {
     e.preventDefault();
     setSavingProfile(true);
@@ -251,7 +242,6 @@ export default function DashboardPage() {
     }
   };
 
-  // Publish New Ad
   const handlePostAd = async (e) => {
     e.preventDefault();
     setSubmittingAd(true);
@@ -281,7 +271,7 @@ export default function DashboardPage() {
         setAdForm({
           title: '',
           purpose: 'SALE',
-          tower_name: EMAAR_TOWERS[0] || 'The Views Tower 1',
+          tower_name: allTowers[0] || 'The Views Tower 1',
           unit_type: 'Apartments',
           price_pkr: '',
           down_payment: '',
@@ -307,7 +297,6 @@ export default function DashboardPage() {
     }
   };
 
-  // Delete Property
   const handleDeleteAd = async (id) => {
     if (!confirm('Are you sure you want to delete this listing?')) return;
     try {
@@ -322,7 +311,6 @@ export default function DashboardPage() {
     }
   };
 
-  // Create New Agent (Admin Only)
   const handleCreateAgent = async (e) => {
     e.preventDefault();
     setCreatingAgent(true);
@@ -347,7 +335,6 @@ export default function DashboardPage() {
     }
   };
 
-  // Delete Agent (Admin Only)
   const handleDeleteAgent = async (id) => {
     if (!confirm('Remove this agent account?')) return;
     try {
@@ -362,60 +349,68 @@ export default function DashboardPage() {
     }
   };
 
-  // ================= LIGHT WATER BLUE LOGIN SCREEN =================
+  // ================= LOGIN SCREEN =================
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#e8f1f8] flex items-center justify-center p-4 font-sans text-black">
-        <div className="bg-white rounded-3xl max-w-md w-full p-8 shadow-xl border border-sky-200 space-y-6">
+      <div
+        style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+        className="min-h-screen flex items-center justify-center p-4 font-sans"
+      >
+        <div
+          style={{ backgroundColor: '#111111', color: '#FFFFFF' }}
+          className="rounded-3xl max-w-md w-full p-8 shadow-2xl border border-[#B5121B]/40 space-y-6"
+        >
           <div className="text-center space-y-2">
-            <div className="w-14 h-14 rounded-2xl bg-[#e8f1f8] border border-sky-200 text-[#0284c7] flex items-center justify-center mx-auto shadow-xs">
+            <div className="w-14 h-14 rounded-2xl bg-[#B5121B] text-white flex items-center justify-center mx-auto shadow-md">
               <Shield className="w-7 h-7" />
             </div>
-            <h1 className="text-2xl font-black text-black tracking-tight">
-              Emaar.pk Portal Login
+            <h1 style={{ color: '#FFFFFF' }} className="text-2xl font-black tracking-tight">
+              EmaarKarachi<span className="text-[#ff3b46]">.pk</span> Login
             </h1>
-            <p className="text-xs text-slate-600 font-semibold">
+            <p style={{ color: '#D4D4D4' }} className="text-xs font-semibold">
               Sign in as Administrator or Registered Agent
             </p>
           </div>
 
           {authError && (
-            <div className="bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold p-3.5 rounded-xl text-center">
+            <div className="bg-[#B5121B]/25 border border-[#B5121B] text-white text-xs font-bold p-3.5 rounded-xl text-center">
               {authError}
             </div>
           )}
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-xs font-black uppercase text-black mb-1.5">
+              <label style={{ color: '#E5E5E5' }} className="block text-xs font-black uppercase mb-1.5">
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-3.5" />
+                <Mail className="w-4 h-4 text-[#B5121B] absolute left-3.5 top-3.5" />
                 <input
                   type="email"
                   required
-                  placeholder="example@emaar.pk"
+                  placeholder="admin@emaarkarachi.pk"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-sky-200 text-sm text-black font-semibold focus:outline-none focus:border-[#38bdf8]"
+                  style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#B5121B]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-black uppercase text-black mb-1.5">
+              <label style={{ color: '#E5E5E5' }} className="block text-xs font-black uppercase mb-1.5">
                 Password
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-3.5" />
+                <Lock className="w-4 h-4 text-[#B5121B] absolute left-3.5 top-3.5" />
                 <input
                   type="password"
                   required
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-sky-200 text-sm text-black font-semibold focus:outline-none focus:border-[#38bdf8]"
+                  style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#B5121B]"
                 />
               </div>
             </div>
@@ -423,15 +418,15 @@ export default function DashboardPage() {
             <button
               type="submit"
               disabled={authLoading}
-              className="w-full bg-[#38bdf8] hover:bg-[#0284c7] text-white font-black py-3.5 rounded-xl text-xs uppercase tracking-wider shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
+              className="w-full bg-[#B5121B] hover:bg-[#8E0D14] text-white font-black py-3.5 rounded-xl text-xs uppercase tracking-wider shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2"
             >
               {authLoading ? <RefreshCw className="w-4 h-4 animate-spin" /> : 'Login to Dashboard'}
             </button>
           </form>
 
           <div className="text-center pt-2">
-            <Link href="/" className="text-xs font-bold text-slate-600 hover:text-black inline-flex items-center gap-1">
-              <ArrowLeft className="w-3.5 h-3.5" /> Back to Website
+            <Link href="/" style={{ color: '#D4D4D4' }} className="text-xs font-bold hover:text-white inline-flex items-center gap-1">
+              <ArrowLeft className="w-3.5 h-3.5 text-[#ff3b46]" /> Back to Website
             </Link>
           </div>
         </div>
@@ -439,7 +434,6 @@ export default function DashboardPage() {
     );
   }
 
-  // ================= METRICS & SIDEBAR ITEMS =================
   const isAdmin = user.role === 'ADMIN';
   const saleCount = properties.filter((p) => p.purpose === 'SALE').length;
   const rentCount = properties.filter((p) => p.purpose === 'RENT').length;
@@ -463,86 +457,98 @@ export default function DashboardPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f4f9fd] text-black font-sans flex flex-col lg:flex-row">
+    <div
+      style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+      className="min-h-screen font-sans flex flex-col lg:flex-row"
+    >
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed top-5 right-5 z-50 bg-white text-black px-5 py-3 rounded-2xl shadow-xl text-xs font-black flex items-center gap-2 border-2 border-[#38bdf8]">
-          <CheckCircle className="w-4 h-4 text-[#0284c7]" />
+        <div
+          style={{ backgroundColor: '#111111', color: '#FFFFFF' }}
+          className="fixed top-5 right-5 z-50 px-5 py-3 rounded-2xl shadow-2xl text-xs font-black flex items-center gap-2 border border-[#B5121B]"
+        >
+          <CheckCircle className="w-4 h-4 text-[#ff3b46]" />
           <span>{toast}</span>
         </div>
       )}
 
       {/* Mobile Top Header */}
-      <div className="lg:hidden bg-white border-b border-sky-200 px-4 h-16 flex items-center justify-between sticky top-0 z-30">
+      <div
+        style={{ backgroundColor: '#111111', color: '#FFFFFF' }}
+        className="lg:hidden border-b border-[#B5121B]/30 px-4 h-16 flex items-center justify-between sticky top-0 z-30"
+      >
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-[#e8f1f8] text-[#0284c7] flex items-center justify-center font-black border border-sky-200">
+          <div className="w-9 h-9 rounded-xl bg-[#B5121B] text-white flex items-center justify-center font-black">
             <Building2 className="w-5 h-5" />
           </div>
-          <span className="font-black text-base text-black">
-            EMAAR<span className="text-[#0284c7]">.PK</span>
+          <span style={{ color: '#FFFFFF' }} className="font-black text-base">
+            EMAAR<span className="text-[#ff3b46]">KARACHI</span>
           </span>
         </div>
         <button
           onClick={() => setMobileSidebarOpen(!mobileSidebarOpen)}
-          className="p-2 rounded-xl bg-[#e8f1f8] text-black cursor-pointer"
+          className="p-2 rounded-xl bg-[#222222] text-white cursor-pointer"
         >
           {mobileSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
-      {/* ================= LEFT SIDEBAR (LIGHT WATER BLUE & WHITE) ================= */}
+      {/* ================= LEFT SIDEBAR (DARK BLACK + RED) ================= */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-72 bg-white border-r border-sky-200 flex flex-col justify-between transition-transform duration-200 lg:static lg:translate-x-0 ${
+        style={{ backgroundColor: '#111111', color: '#FFFFFF' }}
+        className={`fixed inset-y-0 left-0 z-40 w-72 border-r border-[#B5121B]/35 flex flex-col justify-between transition-transform duration-200 lg:static lg:translate-x-0 ${
           mobileSidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
         }`}
       >
         <div className="p-5 space-y-6 overflow-y-auto">
-          {/* Brand Logo Header */}
-          <div className="flex items-center justify-between pb-4 border-b border-sky-100">
+          <div className="flex items-center justify-between pb-4 border-b border-white/15">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#e8f1f8] border border-sky-200 text-[#0284c7] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-[#B5121B] text-white flex items-center justify-center">
                 <Building2 className="w-5 h-5" />
               </div>
               <div>
-                <span className="font-black text-lg text-black tracking-tight block leading-none">
-                  EMAAR<span className="text-[#0284c7]">.PK</span>
+                <span style={{ color: '#FFFFFF' }} className="font-black text-lg tracking-tight block leading-none">
+                  EMAAR<span className="text-[#ff3b46]">KARACHI</span>
                 </span>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                <span style={{ color: '#D4D4D4' }} className="text-[10px] font-extrabold uppercase tracking-wider mt-1 block">
                   {isAdmin ? 'Admin Portal' : 'Agent Portal'}
                 </span>
               </div>
             </div>
             <button
               onClick={() => setMobileSidebarOpen(false)}
-              className="lg:hidden p-1.5 text-slate-500 hover:text-black"
+              className="lg:hidden p-1.5 text-white/75 hover:text-white"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          {/* Agent / Admin Profile Card inside Sidebar */}
-          <div className="bg-[#e8f1f8] border border-sky-200/80 rounded-2xl p-3.5 flex items-center gap-3">
+          {/* Profile Card */}
+          <div
+            style={{ backgroundColor: '#1D1D1D', color: '#FFFFFF' }}
+            className="border border-white/15 rounded-2xl p-3.5 flex items-center gap-3"
+          >
             {user.profile_image ? (
               <img
                 src={user.profile_image}
                 alt={user.name}
-                className="w-12 h-12 rounded-full object-cover border-2 border-white shadow-xs flex-shrink-0"
+                className="w-12 h-12 rounded-full object-cover border-2 border-[#B5121B] shadow-sm flex-shrink-0"
               />
             ) : (
-              <div className="w-12 h-12 rounded-full bg-white text-[#0284c7] font-black text-base flex items-center justify-center border border-sky-200 flex-shrink-0">
+              <div className="w-12 h-12 rounded-full bg-[#B5121B] text-white font-black text-base flex items-center justify-center flex-shrink-0">
                 {user.name?.charAt(0)?.toUpperCase() || 'A'}
               </div>
             )}
             <div className="min-w-0">
-              <p className="text-sm font-black text-black truncate">{user.name}</p>
-              <p className="text-[11px] font-bold text-slate-600 truncate">{user.phone}</p>
-              <span className="inline-block mt-1 text-[9px] font-black uppercase bg-white text-[#0284c7] px-2 py-0.5 rounded-full border border-sky-200">
+              <p style={{ color: '#FFFFFF' }} className="text-sm font-black truncate">{user.name}</p>
+              <p style={{ color: '#D4D4D4' }} className="text-[11px] font-bold truncate">{user.phone}</p>
+              <span className="inline-block mt-1 text-[9px] font-black uppercase bg-[#B5121B] text-white px-2 py-0.5 rounded-full">
                 {user.role}
               </span>
             </div>
           </div>
 
-          {/* Navigation Links */}
+          {/* Nav Links */}
           <nav className="space-y-1.5">
             {sidebarItems.map((item) => {
               const Icon = item.icon;
@@ -554,21 +560,25 @@ export default function DashboardPage() {
                     setActiveTab(item.id);
                     setMobileSidebarOpen(false);
                   }}
-                  className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-xs font-black uppercase tracking-wide transition-all cursor-pointer ${
+                  style={
                     isActive
-                      ? 'bg-[#38bdf8] text-white shadow-sm'
-                      : 'text-black hover:bg-[#e8f1f8]'
-                  }`}
+                      ? { backgroundColor: '#B5121B', color: '#FFFFFF' }
+                      : { backgroundColor: 'transparent', color: '#F5F5F5' }
+                  }
+                  className="w-full flex items-center justify-between px-4 py-3 rounded-xl text-xs font-black uppercase tracking-wide transition-all cursor-pointer hover:bg-white/10"
                 >
                   <span className="flex items-center gap-3">
-                    <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-[#0284c7]'}`} />
-                    {item.label}
+                    <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-[#ff3b46]'}`} />
+                    <span>{item.label}</span>
                   </span>
                   {typeof item.badge === 'number' && (
                     <span
-                      className={`text-[10px] px-2 py-0.5 rounded-full font-black ${
-                        isActive ? 'bg-white text-[#0284c7]' : 'bg-[#e8f1f8] text-black'
-                      }`}
+                      style={
+                        isActive
+                          ? { backgroundColor: '#FFFFFF', color: '#B5121B' }
+                          : { backgroundColor: '#242424', color: '#FFFFFF' }
+                      }
+                      className="text-[10px] px-2 py-0.5 rounded-full font-black"
                     >
                       {item.badge}
                     </span>
@@ -579,17 +589,18 @@ export default function DashboardPage() {
           </nav>
         </div>
 
-        {/* Bottom Actions (Live Site & Logout) */}
-        <div className="p-5 border-t border-sky-100 space-y-2">
+        {/* Bottom Actions */}
+        <div className="p-5 border-t border-white/15 space-y-2">
           <Link
             href="/"
-            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#e8f1f8] hover:bg-sky-100 text-black font-black text-xs uppercase tracking-wider transition-colors"
+            style={{ backgroundColor: '#1F1F1F', color: '#FFFFFF' }}
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl hover:bg-[#2A2A2A] font-black text-xs uppercase tracking-wider border border-white/15 transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-[#0284c7]" /> Back to Website
+            <ArrowLeft className="w-3.5 h-3.5 text-[#ff3b46]" /> Back to Website
           </Link>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-black text-xs uppercase tracking-wider transition-colors cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#B5121B]/25 hover:bg-[#B5121B] text-white font-black text-xs uppercase tracking-wider transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" /> Logout
           </button>
@@ -597,89 +608,116 @@ export default function DashboardPage() {
       </aside>
 
       {/* ================= MAIN CONTENT AREA ================= */}
-      <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
-        
-        {/* Top Page Heading */}
-        <div className="bg-white border border-sky-200/80 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+      <main
+        style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+        className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6"
+      >
+        {/* Top Page Heading Banner */}
+        <div
+          style={{ backgroundColor: '#111111', color: '#FFFFFF' }}
+          className="border border-[#B5121B]/40 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg"
+        >
           <div>
-            <h1 className="text-xl sm:text-2xl font-black text-black uppercase tracking-tight">
+            <h1 style={{ color: '#FFFFFF' }} className="text-xl sm:text-2xl font-black uppercase tracking-tight">
               {sidebarItems.find((i) => i.id === activeTab)?.label}
             </h1>
-            <p className="text-xs text-slate-600 font-semibold mt-0.5">
+            <p style={{ color: '#D4D4D4' }} className="text-xs font-semibold mt-0.5">
               Welcome, {user.name} — Manage your listings, performance & account settings.
             </p>
           </div>
           <button
             onClick={() => setActiveTab('POST_AD')}
-            className="bg-[#38bdf8] hover:bg-[#0284c7] text-white font-black px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-xs cursor-pointer self-start sm:self-auto"
+            className="bg-[#B5121B] hover:bg-[#8E0D14] text-white font-black px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-md cursor-pointer self-start sm:self-auto"
           >
             <PlusCircle className="w-4 h-4" /> Post New Ad
           </button>
         </div>
 
-        {/* ================= TAB 1: OVERVIEW & ANALYTICS ================= */}
+        {/* ================= TAB 1: OVERVIEW ================= */}
         {activeTab === 'OVERVIEW' && (
           <div className="space-y-6">
-            {/* Sale / Rent / Booking Breakdown */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="bg-white p-5 rounded-2xl border border-sky-200/80 shadow-xs">
-                <span className="text-[11px] font-black uppercase text-slate-500 tracking-wider">Properties For Sale</span>
+              <div
+                style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                className="p-5 rounded-2xl border border-slate-200 shadow-sm"
+              >
+                <span style={{ color: '#555555' }} className="text-[11px] font-black uppercase tracking-wider">
+                  Properties For Sale
+                </span>
                 <div className="flex items-end justify-between mt-2">
-                  <span className="text-3xl font-black text-black">{saleCount}</span>
-                  <span className="text-xs font-black text-[#0284c7] bg-[#e8f1f8] px-3 py-1 rounded-full">Sale</span>
+                  <span style={{ color: '#111111' }} className="text-3xl font-black">{saleCount}</span>
+                  <span className="text-xs font-black text-white bg-[#B5121B] px-3 py-1 rounded-full">Sale</span>
                 </div>
               </div>
 
-              <div className="bg-white p-5 rounded-2xl border border-sky-200/80 shadow-xs">
-                <span className="text-[11px] font-black uppercase text-slate-500 tracking-wider">Properties For Rent</span>
+              <div
+                style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                className="p-5 rounded-2xl border border-slate-200 shadow-sm"
+              >
+                <span style={{ color: '#555555' }} className="text-[11px] font-black uppercase tracking-wider">
+                  Properties For Rent
+                </span>
                 <div className="flex items-end justify-between mt-2">
-                  <span className="text-3xl font-black text-black">{rentCount}</span>
-                  <span className="text-xs font-black text-[#0284c7] bg-[#e8f1f8] px-3 py-1 rounded-full">Rent</span>
+                  <span style={{ color: '#111111' }} className="text-3xl font-black">{rentCount}</span>
+                  <span className="text-xs font-black text-white bg-[#111111] px-3 py-1 rounded-full">Rent</span>
                 </div>
               </div>
 
-              <div className="bg-white p-5 rounded-2xl border border-sky-200/80 shadow-xs">
-                <span className="text-[11px] font-black uppercase text-slate-500 tracking-wider">Booking Projects</span>
+              <div
+                style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                className="p-5 rounded-2xl border border-slate-200 shadow-sm"
+              >
+                <span style={{ color: '#555555' }} className="text-[11px] font-black uppercase tracking-wider">
+                  Booking Projects
+                </span>
                 <div className="flex items-end justify-between mt-2">
-                  <span className="text-3xl font-black text-black">{bookingCount}</span>
-                  <span className="text-xs font-black text-[#0284c7] bg-[#e8f1f8] px-3 py-1 rounded-full">Booking</span>
+                  <span style={{ color: '#111111' }} className="text-3xl font-black">{bookingCount}</span>
+                  <span className="text-xs font-black text-white bg-[#B5121B] px-3 py-1 rounded-full">Booking</span>
                 </div>
               </div>
             </div>
 
-            {/* Views, WhatsApp Clicks & Call Clicks (Light Water Blue Cards) */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="bg-[#e8f1f8] border border-sky-200 p-5 rounded-2xl shadow-xs">
+              <div
+                style={{ backgroundColor: '#111111', color: '#FFFFFF' }}
+                className="border border-[#B5121B]/40 p-5 rounded-2xl shadow-md"
+              >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-black text-black uppercase">Total Ad Views</span>
-                  <div className="w-9 h-9 rounded-xl bg-white text-[#0284c7] flex items-center justify-center">
+                  <span style={{ color: '#E5E5E5' }} className="text-xs font-black uppercase">Total Ad Views</span>
+                  <div className="w-9 h-9 rounded-xl bg-[#B5121B] text-white flex items-center justify-center">
                     <Eye className="w-5 h-5" />
                   </div>
                 </div>
-                <p className="text-3xl font-black text-black mt-2">{totalViews.toLocaleString()}</p>
-                <p className="text-[11px] font-semibold text-slate-600 mt-1">Total visitor impressions</p>
+                <p style={{ color: '#FFFFFF' }} className="text-3xl font-black mt-2">{totalViews.toLocaleString()}</p>
+                <p style={{ color: '#B3B3B3' }} className="text-[11px] font-semibold mt-1">Total visitor impressions</p>
               </div>
 
-              <div className="bg-[#e8f1f8] border border-sky-200 p-5 rounded-2xl shadow-xs">
+              <div
+                style={{ backgroundColor: '#111111', color: '#FFFFFF' }}
+                className="border border-[#B5121B]/40 p-5 rounded-2xl shadow-md"
+              >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-black text-black uppercase">WhatsApp Clicks</span>
-                  <div className="w-9 h-9 rounded-xl bg-white text-[#0284c7] flex items-center justify-center">
+                  <span style={{ color: '#E5E5E5' }} className="text-xs font-black uppercase">WhatsApp Clicks</span>
+                  <div className="w-9 h-9 rounded-xl bg-[#B5121B] text-white flex items-center justify-center">
                     <MessageSquare className="w-5 h-5" />
                   </div>
                 </div>
-                <p className="text-3xl font-black text-black mt-2">{totalWhatsapp.toLocaleString()}</p>
-                <p className="text-[11px] font-semibold text-slate-600 mt-1">Direct buyer chat leads</p>
+                <p style={{ color: '#FFFFFF' }} className="text-3xl font-black mt-2">{totalWhatsapp.toLocaleString()}</p>
+                <p style={{ color: '#B3B3B3' }} className="text-[11px] font-semibold mt-1">Direct buyer chat leads</p>
               </div>
 
-              <div className="bg-[#e8f1f8] border border-sky-200 p-5 rounded-2xl shadow-xs">
+              <div
+                style={{ backgroundColor: '#111111', color: '#FFFFFF' }}
+                className="border border-[#B5121B]/40 p-5 rounded-2xl shadow-md"
+              >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-black text-black uppercase">Phone Call Clicks</span>
-                  <div className="w-9 h-9 rounded-xl bg-white text-[#0284c7] flex items-center justify-center">
+                  <span style={{ color: '#E5E5E5' }} className="text-xs font-black uppercase">Phone Call Clicks</span>
+                  <div className="w-9 h-9 rounded-xl bg-[#B5121B] text-white flex items-center justify-center">
                     <Phone className="w-5 h-5" />
                   </div>
                 </div>
-                <p className="text-3xl font-black text-black mt-2">{totalCalls.toLocaleString()}</p>
-                <p className="text-[11px] font-semibold text-slate-600 mt-1">Direct phone call inquiries</p>
+                <p style={{ color: '#FFFFFF' }} className="text-3xl font-black mt-2">{totalCalls.toLocaleString()}</p>
+                <p style={{ color: '#B3B3B3' }} className="text-[11px] font-semibold mt-1">Direct phone call inquiries</p>
               </div>
             </div>
           </div>
@@ -687,21 +725,24 @@ export default function DashboardPage() {
 
         {/* ================= TAB 2: ALL ADS / MY ADS ================= */}
         {activeTab === 'ADS' && (
-          <div className="bg-white rounded-3xl border border-sky-200/80 p-5 sm:p-6 shadow-xs space-y-5">
+          <div
+            style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+            className="rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5"
+          >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <h2 className="text-base font-black text-black uppercase">
+              <h2 style={{ color: '#111111' }} className="text-base font-black uppercase">
                 {isAdmin ? 'All Published Properties' : 'My Published Properties'}
               </h2>
 
-              <div className="flex items-center gap-1.5 bg-[#e8f1f8] p-1 rounded-xl">
+              <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
                 {['ALL', 'SALE', 'RENT', 'BOOKING'].map((tab) => (
                   <button
                     key={tab}
                     onClick={() => setPurposeFilter(tab)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-black uppercase transition-all cursor-pointer ${
                       purposeFilter === tab
-                        ? 'bg-[#38bdf8] text-white shadow-xs'
-                        : 'text-black hover:bg-white/60'
+                        ? 'bg-[#B5121B] text-white'
+                        : 'text-[#555555] hover:text-[#111111]'
                     }`}
                   >
                     {tab}
@@ -711,40 +752,40 @@ export default function DashboardPage() {
             </div>
 
             {filteredProperties.length === 0 ? (
-              <div className="text-center py-12 text-slate-500 text-sm font-bold">
+              <div className="text-center py-12 text-[#555555] text-sm font-bold">
                 No listings found in this category.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#e8f1f8] text-black uppercase font-black border-b border-sky-200">
+                  <thead style={{ backgroundColor: '#111111', color: '#FFFFFF' }} className="uppercase font-black">
                     <tr>
-                      <th className="py-3 px-4">Property</th>
+                      <th className="py-3 px-4 rounded-l-xl">Property</th>
                       <th className="py-3 px-4">Purpose</th>
                       <th className="py-3 px-4">Tower</th>
                       <th className="py-3 px-4">Views</th>
                       <th className="py-3 px-4">WA / Calls</th>
-                      <th className="py-3 px-4 text-right">Action</th>
+                      <th className="py-3 px-4 text-right rounded-r-xl">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-sky-100">
+                  <tbody className="divide-y divide-slate-200">
                     {filteredProperties.map((item) => (
-                      <tr key={item.id} className="hover:bg-[#f4f9fd]">
-                        <td className="py-3.5 px-4 font-black text-black">{item.title}</td>
+                      <tr key={item.id} className="hover:bg-slate-50">
+                        <td className="py-3.5 px-4 font-black text-[#111111]">{item.title}</td>
                         <td className="py-3.5 px-4">
-                          <span className="bg-[#e8f1f8] text-[#0284c7] px-2.5 py-1 rounded-md font-black text-[10px]">
+                          <span className="bg-[#B5121B] text-white px-2.5 py-1 rounded-md font-black text-[10px]">
                             {item.purpose}
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 font-bold text-slate-700">{item.tower_name}</td>
-                        <td className="py-3.5 px-4 font-black text-black">{item.views_count || 0}</td>
-                        <td className="py-3.5 px-4 font-bold text-slate-700">
+                        <td className="py-3.5 px-4 font-bold text-[#444444]">{item.tower_name}</td>
+                        <td className="py-3.5 px-4 font-black text-[#111111]">{item.views_count || 0}</td>
+                        <td className="py-3.5 px-4 font-bold text-[#444444]">
                           {item.whatsapp_clicks || 0} WA / {item.call_clicks || 0} Call
                         </td>
                         <td className="py-3.5 px-4 text-right">
                           <button
                             onClick={() => handleDeleteAd(item.id)}
-                            className="p-2 text-rose-600 hover:bg-rose-50 rounded-lg cursor-pointer"
+                            className="p-2 text-[#B5121B] hover:bg-[#B5121B]/10 rounded-lg cursor-pointer"
                             title="Delete Ad"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -761,8 +802,11 @@ export default function DashboardPage() {
 
         {/* ================= TAB 3: POST NEW AD ================= */}
         {activeTab === 'POST_AD' && (
-          <div className="bg-white rounded-3xl border border-sky-200/80 p-6 sm:p-8 shadow-xs">
-            <h2 className="text-lg font-black text-black uppercase mb-6">
+          <div
+            style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+            className="rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm"
+          >
+            <h2 style={{ color: '#111111' }} className="text-lg font-black uppercase mb-6">
               Post New Property Listing
             </h2>
 
@@ -775,8 +819,8 @@ export default function DashboardPage() {
                     onClick={() => setAdForm({ ...adForm, purpose: p })}
                     className={`py-3 rounded-xl text-xs font-black uppercase border transition-all cursor-pointer ${
                       adForm.purpose === p
-                        ? 'bg-[#38bdf8] text-white border-[#38bdf8] shadow-xs'
-                        : 'bg-[#e8f1f8] text-black border-sky-200'
+                        ? 'bg-[#B5121B] text-white border-[#B5121B]'
+                        : 'bg-slate-100 text-[#111111] border-slate-300 hover:border-[#B5121B]'
                     }`}
                   >
                     {p === 'BOOKING' ? 'Booking Plan' : `For ${p}`}
@@ -786,25 +830,27 @@ export default function DashboardPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-black uppercase text-black mb-1">Ad Title</label>
+                  <label className="block text-xs font-black uppercase text-[#111111] mb-1">Ad Title</label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. 3-Bed Seafront Luxury Apartment"
                     value={adForm.title}
                     onChange={(e) => setAdForm({ ...adForm, title: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-sky-200 text-sm text-black font-semibold"
+                    style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                    className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#B5121B]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-black uppercase text-black mb-1">Tower Name</label>
+                  <label className="block text-xs font-black uppercase text-[#111111] mb-1">Tower Name</label>
                   <select
                     value={adForm.tower_name}
                     onChange={(e) => setAdForm({ ...adForm, tower_name: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-sky-200 text-sm text-black font-semibold bg-white"
+                    style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                    className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#B5121B]"
                   >
-                    {EMAAR_TOWERS.map((t) => (
+                    {allTowers.map((t) => (
                       <option key={t} value={t}>{t}</option>
                     ))}
                   </select>
@@ -813,7 +859,7 @@ export default function DashboardPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-black uppercase text-black mb-1">
+                  <label className="block text-xs font-black uppercase text-[#111111] mb-1">
                     {adForm.purpose === 'RENT' ? 'Monthly Rent (PKR)' : 'Total Demand (PKR)'}
                   </label>
                   <input
@@ -822,64 +868,70 @@ export default function DashboardPage() {
                     placeholder="e.g. 95000000"
                     value={adForm.price_pkr}
                     onChange={(e) => setAdForm({ ...adForm, price_pkr: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-sky-200 text-sm text-black font-semibold"
+                    style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                    className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#B5121B]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-black uppercase text-black mb-1">Area (Sq. Ft)</label>
+                  <label className="block text-xs font-black uppercase text-[#111111] mb-1">Area (Sq. Ft)</label>
                   <input
                     type="number"
                     required
                     placeholder="e.g. 2450"
                     value={adForm.area_sqft}
                     onChange={(e) => setAdForm({ ...adForm, area_sqft: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-sky-200 text-sm text-black font-semibold"
+                    style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                    className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#B5121B]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-black uppercase text-black mb-1">Floor Number</label>
+                  <label className="block text-xs font-black uppercase text-[#111111] mb-1">Floor Number</label>
                   <input
                     type="number"
                     placeholder="e.g. 14"
                     value={adForm.floor_number}
                     onChange={(e) => setAdForm({ ...adForm, floor_number: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-sky-200 text-sm text-black font-semibold"
+                    style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                    className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#B5121B]"
                   />
                 </div>
               </div>
 
               {adForm.purpose === 'BOOKING' && (
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 bg-[#e8f1f8] rounded-2xl border border-sky-200">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-200">
                   <div>
-                    <label className="block text-xs font-black uppercase text-black mb-1">Down Payment (PKR)</label>
+                    <label className="block text-xs font-black uppercase text-[#B5121B] mb-1">Down Payment (PKR)</label>
                     <input
                       type="number"
                       placeholder="e.g. 20000000"
                       value={adForm.down_payment}
                       onChange={(e) => setAdForm({ ...adForm, down_payment: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm text-black font-semibold bg-white"
+                      style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-black uppercase text-black mb-1">Monthly Installment</label>
+                    <label className="block text-xs font-black uppercase text-[#B5121B] mb-1">Monthly Installment</label>
                     <input
                       type="number"
                       placeholder="e.g. 1600000"
                       value={adForm.monthly_installment}
                       onChange={(e) => setAdForm({ ...adForm, monthly_installment: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm text-black font-semibold bg-white"
+                      style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-black uppercase text-black mb-1">Duration / Tenure</label>
+                    <label className="block text-xs font-black uppercase text-[#B5121B] mb-1">Duration / Tenure</label>
                     <input
                       type="text"
                       placeholder="e.g. 3 Years (36 Months)"
                       value={adForm.tenure}
                       onChange={(e) => setAdForm({ ...adForm, tenure: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm text-black font-semibold bg-white"
+                      style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
                     />
                   </div>
                 </div>
@@ -887,30 +939,32 @@ export default function DashboardPage() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-black uppercase text-black mb-1">Bedrooms</label>
+                  <label className="block text-xs font-black uppercase text-[#111111] mb-1">Bedrooms</label>
                   <input
                     type="number"
                     value={adForm.bedrooms}
                     onChange={(e) => setAdForm({ ...adForm, bedrooms: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-sky-200 text-sm text-black font-semibold"
+                    style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                    className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-black uppercase text-black mb-1">Bathrooms</label>
+                  <label className="block text-xs font-black uppercase text-[#111111] mb-1">Bathrooms</label>
                   <input
                     type="number"
                     value={adForm.bathrooms}
                     onChange={(e) => setAdForm({ ...adForm, bathrooms: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-sky-200 text-sm text-black font-semibold"
+                    style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                    className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-black uppercase text-black mb-1.5">Property Photos</label>
-                <label className="flex items-center justify-center gap-2 border-2 border-dashed border-sky-300 hover:border-[#38bdf8] rounded-2xl p-5 cursor-pointer bg-[#f4f9fd]">
-                  <Upload className="w-5 h-5 text-[#0284c7]" />
-                  <span className="text-xs font-black text-black">
+                <label className="block text-xs font-black uppercase text-[#111111] mb-1.5">Property Photos</label>
+                <label className="flex items-center justify-center gap-2 border-2 border-dashed border-[#B5121B]/45 hover:border-[#B5121B] rounded-2xl p-5 cursor-pointer bg-slate-50">
+                  <Upload className="w-5 h-5 text-[#B5121B]" />
+                  <span className="text-xs font-black text-[#111111]">
                     {uploadingImg ? 'Uploading to Cloudinary...' : 'Click to Upload Multiple Images'}
                   </span>
                   <input type="file" multiple accept="image/*" onChange={handleImageUpload} className="hidden" />
@@ -919,28 +973,29 @@ export default function DashboardPage() {
                 {adForm.images.length > 0 && (
                   <div className="flex flex-wrap gap-2 mt-3">
                     {adForm.images.map((url, idx) => (
-                      <img key={idx} src={url} alt="preview" className="w-16 h-16 object-cover rounded-xl border border-sky-200" />
+                      <img key={idx} src={url} alt="preview" className="w-16 h-16 object-cover rounded-xl border border-slate-300" />
                     ))}
                   </div>
                 )}
               </div>
 
               <div>
-                <label className="block text-xs font-black uppercase text-black mb-1">Description</label>
+                <label className="block text-xs font-black uppercase text-[#111111] mb-1">Description</label>
                 <textarea
                   rows="4"
                   required
                   placeholder="Enter full property details, sea view, amenities..."
                   value={adForm.description}
                   onChange={(e) => setAdForm({ ...adForm, description: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-sky-200 text-sm text-black font-semibold"
+                  style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                  className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#B5121B]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submittingAd || uploadingImg}
-                className="w-full bg-[#38bdf8] hover:bg-[#0284c7] text-white font-black py-4 rounded-2xl text-xs uppercase tracking-wider shadow-md cursor-pointer"
+                className="w-full bg-[#B5121B] hover:bg-[#8E0D14] text-white font-black py-4 rounded-2xl text-xs uppercase tracking-wider shadow-lg cursor-pointer"
               >
                 {submittingAd ? 'Publishing Listing...' : 'Publish Ad Now'}
               </button>
@@ -948,49 +1003,52 @@ export default function DashboardPage() {
           </div>
         )}
 
-        {/* ================= TAB 4: LEADS & INQUIRIES ================= */}
+        {/* ================= TAB 4: LEADS ================= */}
         {activeTab === 'LEADS' && (
-          <div className="bg-white rounded-3xl border border-sky-200/80 p-6 shadow-xs space-y-4">
-            <h2 className="text-base font-black text-black uppercase">
+          <div
+            style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+            className="rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4"
+          >
+            <h2 style={{ color: '#111111' }} className="text-base font-black uppercase">
               {isAdmin ? 'All Portal Leads & Clicks' : 'My Property Leads'}
             </h2>
 
             {leads.length === 0 ? (
-              <p className="text-center py-10 text-xs font-bold text-slate-500">
+              <p className="text-center py-10 text-xs font-bold text-[#555555]">
                 No leads or inquiries recorded yet.
               </p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#e8f1f8] text-black uppercase font-black border-b border-sky-200">
+                  <thead style={{ backgroundColor: '#111111', color: '#FFFFFF' }} className="uppercase font-black">
                     <tr>
-                      <th className="py-3 px-4">Type</th>
+                      <th className="py-3 px-4 rounded-l-xl">Type</th>
                       <th className="py-3 px-4">Property</th>
                       <th className="py-3 px-4">Client Info</th>
                       {isAdmin && <th className="py-3 px-4">Assigned Agent</th>}
-                      <th className="py-3 px-4">Date</th>
+                      <th className="py-3 px-4 rounded-r-xl">Date</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-sky-100">
+                  <tbody className="divide-y divide-slate-200">
                     {leads.map((lead) => (
-                      <tr key={lead.id} className="hover:bg-[#f4f9fd]">
+                      <tr key={lead.id} className="hover:bg-slate-50">
                         <td className="py-3 px-4">
-                          <span className="bg-[#e8f1f8] text-[#0284c7] font-black px-2.5 py-1 rounded-md text-[10px]">
+                          <span className="bg-[#B5121B] text-white font-black px-2.5 py-1 rounded-md text-[10px]">
                             {lead.lead_type}
                           </span>
                         </td>
-                        <td className="py-3 px-4 font-bold text-black">
+                        <td className="py-3 px-4 font-bold text-[#111111]">
                           {lead.property_title || 'General Inquiry'}
                         </td>
-                        <td className="py-3 px-4 font-semibold text-slate-700">
+                        <td className="py-3 px-4 font-semibold text-[#444444]">
                           {lead.client_name} ({lead.client_phone})
                         </td>
                         {isAdmin && (
-                          <td className="py-3 px-4 font-bold text-black">
+                          <td className="py-3 px-4 font-bold text-[#111111]">
                             {lead.agent_name || 'Admin'}
                           </td>
                         )}
-                        <td className="py-3 px-4 text-slate-500 font-semibold">
+                        <td className="py-3 px-4 text-[#555555] font-semibold">
                           {new Date(lead.created_at).toLocaleDateString()}
                         </td>
                       </tr>
@@ -1002,111 +1060,121 @@ export default function DashboardPage() {
           </div>
         )}
 
-        {/* ================= TAB 5: AGENTS MANAGEMENT (ADMIN ONLY) ================= */}
+        {/* ================= TAB 5: AGENTS MANAGEMENT ================= */}
         {activeTab === 'AGENTS' && isAdmin && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="bg-white rounded-3xl border border-sky-200/80 p-6 shadow-xs space-y-4 h-fit">
+            <div
+              style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+              className="rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4 h-fit"
+            >
               <div className="flex items-center gap-2">
-                <UserPlus className="w-5 h-5 text-[#0284c7]" />
-                <h2 className="text-base font-black text-black uppercase">Register New Agent</h2>
+                <UserPlus className="w-5 h-5 text-[#B5121B]" />
+                <h2 style={{ color: '#111111' }} className="text-base font-black uppercase">Register New Agent</h2>
               </div>
 
               <form onSubmit={handleCreateAgent} className="space-y-3.5">
                 <div>
-                  <label className="block text-xs font-black uppercase text-black mb-1">Agent Full Name</label>
+                  <label className="block text-xs font-black uppercase text-[#111111] mb-1">Agent Full Name</label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. Imran Qureshi"
                     value={agentForm.name}
                     onChange={(e) => setAgentForm({ ...agentForm, name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm text-black font-semibold"
+                    style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-black uppercase text-black mb-1">Phone / WhatsApp</label>
+                  <label className="block text-xs font-black uppercase text-[#111111] mb-1">Phone / WhatsApp</label>
                   <input
                     type="text"
                     required
                     placeholder="03001234567"
                     value={agentForm.phone}
                     onChange={(e) => setAgentForm({ ...agentForm, phone: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm text-black font-semibold"
+                    style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-black uppercase text-black mb-1">Login Email</label>
+                  <label className="block text-xs font-black uppercase text-[#111111] mb-1">Login Email</label>
                   <input
                     type="email"
                     required
-                    placeholder="imran@emaar.pk"
+                    placeholder="imran@emaarkarachi.pk"
                     value={agentForm.email}
                     onChange={(e) => setAgentForm({ ...agentForm, email: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm text-black font-semibold"
+                    style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-black uppercase text-black mb-1">Assign Password</label>
+                  <label className="block text-xs font-black uppercase text-[#111111] mb-1">Assign Password</label>
                   <input
                     type="text"
                     required
                     placeholder="Create agent password"
                     value={agentForm.password}
                     onChange={(e) => setAgentForm({ ...agentForm, password: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 text-sm text-black font-semibold"
+                    style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={creatingAgent}
-                  className="w-full bg-[#38bdf8] hover:bg-[#0284c7] text-white font-black py-3 rounded-xl text-xs uppercase tracking-wider shadow-xs cursor-pointer"
+                  className="w-full bg-[#B5121B] hover:bg-[#8E0D14] text-white font-black py-3 rounded-xl text-xs uppercase tracking-wider shadow-md cursor-pointer"
                 >
                   {creatingAgent ? 'Creating Account...' : 'Create Agent Account'}
                 </button>
               </form>
             </div>
 
-            <div className="lg:col-span-2 bg-white rounded-3xl border border-sky-200/80 p-6 shadow-xs space-y-4">
-              <h2 className="text-base font-black text-black uppercase">
+            <div
+              style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+              className="lg:col-span-2 rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4"
+            >
+              <h2 style={{ color: '#111111' }} className="text-base font-black uppercase">
                 Registered Agents & Performance
               </h2>
 
               {agents.length === 0 ? (
-                <p className="text-center py-10 text-xs font-bold text-slate-500">
+                <p className="text-center py-10 text-xs font-bold text-[#555555]">
                   No agents registered yet. Add your first agent on the left.
                 </p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#e8f1f8] text-black uppercase font-black border-b border-sky-200">
+                    <thead style={{ backgroundColor: '#111111', color: '#FFFFFF' }} className="uppercase font-black">
                       <tr>
-                        <th className="py-3 px-4">Agent Name</th>
+                        <th className="py-3 px-4 rounded-l-xl">Agent Name</th>
                         <th className="py-3 px-4">Login Email</th>
                         <th className="py-3 px-4">Ads</th>
                         <th className="py-3 px-4">Views</th>
                         <th className="py-3 px-4">Clicks</th>
-                        <th className="py-3 px-4 text-right">Remove</th>
+                        <th className="py-3 px-4 text-right rounded-r-xl">Remove</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-sky-100">
+                    <tbody className="divide-y divide-slate-200">
                       {agents.map((ag) => (
-                        <tr key={ag.id} className="hover:bg-[#f4f9fd]">
+                        <tr key={ag.id} className="hover:bg-slate-50">
                           <td className="py-3.5 px-4">
-                            <span className="font-black text-black block">{ag.name}</span>
-                            <span className="text-[11px] text-slate-600 font-semibold">{ag.phone}</span>
+                            <span className="font-black text-[#111111] block">{ag.name}</span>
+                            <span className="text-[11px] text-[#555555] font-semibold">{ag.phone}</span>
                           </td>
-                          <td className="py-3.5 px-4 font-semibold text-slate-700">{ag.email}</td>
-                          <td className="py-3.5 px-4 font-black text-[#0284c7]">{ag.total_ads}</td>
-                          <td className="py-3.5 px-4 font-black text-black">{ag.total_views}</td>
-                          <td className="py-3.5 px-4 font-bold text-slate-700">{ag.total_clicks}</td>
+                          <td className="py-3.5 px-4 font-semibold text-[#444444]">{ag.email}</td>
+                          <td className="py-3.5 px-4 font-black text-[#B5121B]">{ag.total_ads}</td>
+                          <td className="py-3.5 px-4 font-black text-[#111111]">{ag.total_views}</td>
+                          <td className="py-3.5 px-4 font-bold text-[#444444]">{ag.total_clicks}</td>
                           <td className="py-3.5 px-4 text-right">
                             <button
                               onClick={() => handleDeleteAgent(ag.id)}
-                              className="p-2 text-rose-600 hover:bg-rose-50 rounded-lg cursor-pointer"
+                              className="p-2 text-[#B5121B] hover:bg-[#B5121B]/10 rounded-lg cursor-pointer"
                               title="Delete Agent"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -1122,35 +1190,37 @@ export default function DashboardPage() {
           </div>
         )}
 
-        {/* ================= TAB 6: PROFILE SETTINGS (NAME, NUMBER, PHOTO, PASSWORD) ================= */}
+        {/* ================= TAB 6: PROFILE SETTINGS ================= */}
         {activeTab === 'SETTINGS' && (
-          <div className="bg-white rounded-3xl border border-sky-200/80 p-6 sm:p-8 shadow-xs max-w-2xl">
-            <h2 className="text-lg font-black text-black uppercase mb-1">
+          <div
+            style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+            className="rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm max-w-2xl"
+          >
+            <h2 style={{ color: '#111111' }} className="text-lg font-black uppercase mb-1">
               Account & Profile Settings
             </h2>
-            <p className="text-xs text-slate-600 font-semibold mb-6">
+            <p className="text-xs text-[#555555] font-semibold mb-6">
               Update your profile photo, display name, contact number, or login password.
             </p>
 
             <form onSubmit={handleSaveProfile} className="space-y-5">
-              {/* Profile Picture Upload Box */}
-              <div className="flex items-center gap-5 p-4 bg-[#e8f1f8] rounded-2xl border border-sky-200">
+              <div className="flex items-center gap-5 p-4 bg-slate-50 rounded-2xl border border-slate-200">
                 {profileForm.profile_image ? (
                   <img
                     src={profileForm.profile_image}
                     alt="Profile"
-                    className="w-20 h-20 rounded-full object-cover border-4 border-white shadow-sm flex-shrink-0"
+                    className="w-20 h-20 rounded-full object-cover border-2 border-[#B5121B] shadow-md flex-shrink-0"
                   />
                 ) : (
-                  <div className="w-20 h-20 rounded-full bg-white text-[#0284c7] flex items-center justify-center border-2 border-sky-200 flex-shrink-0">
+                  <div className="w-20 h-20 rounded-full bg-[#111111] text-white flex items-center justify-center flex-shrink-0">
                     <User className="w-9 h-9" />
                   </div>
                 )}
 
                 <div className="space-y-2">
-                  <span className="text-xs font-black text-black uppercase block">Profile Picture</span>
-                  <label className="inline-flex items-center gap-2 bg-white hover:bg-sky-50 text-black font-black px-4 py-2 rounded-xl text-xs border border-sky-200 cursor-pointer shadow-2xs">
-                    <Camera className="w-4 h-4 text-[#0284c7]" />
+                  <span className="text-xs font-black text-[#111111] uppercase block">Profile Picture</span>
+                  <label className="inline-flex items-center gap-2 bg-[#B5121B] hover:bg-[#8E0D14] text-white font-black px-4 py-2 rounded-xl text-xs cursor-pointer shadow-sm">
+                    <Camera className="w-4 h-4" />
                     <span>{uploadingAvatar ? 'Uploading Photo...' : 'Change Photo'}</span>
                     <input type="file" accept="image/*" onChange={handleAvatarUpload} className="hidden" />
                   </label>
@@ -1158,44 +1228,47 @@ export default function DashboardPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-black uppercase text-black mb-1">Full Name</label>
+                <label className="block text-xs font-black uppercase text-[#111111] mb-1">Full Name</label>
                 <input
                   type="text"
                   required
                   value={profileForm.name}
                   onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-sky-200 text-sm text-black font-semibold"
+                  style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                  className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-black uppercase text-black mb-1">Phone / WhatsApp Number</label>
+                <label className="block text-xs font-black uppercase text-[#111111] mb-1">Phone / WhatsApp Number</label>
                 <input
                   type="text"
                   required
                   value={profileForm.phone}
                   onChange={(e) => setProfileForm({ ...profileForm, phone: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-sky-200 text-sm text-black font-semibold"
+                  style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                  className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-black uppercase text-black mb-1">
-                  New Password <span className="text-slate-500 font-semibold normal-case">(Leave blank to keep current password)</span>
+                <label className="block text-xs font-black uppercase text-[#111111] mb-1">
+                  New Password <span className="text-[#555555] font-semibold normal-case">(Leave blank to keep current password)</span>
                 </label>
                 <input
                   type="password"
                   placeholder="Enter new password"
                   value={profileForm.newPassword}
                   onChange={(e) => setProfileForm({ ...profileForm, newPassword: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-sky-200 text-sm text-black font-semibold"
+                  style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                  className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={savingProfile || uploadingAvatar}
-                className="w-full bg-[#38bdf8] hover:bg-[#0284c7] text-white font-black py-3.5 rounded-2xl text-xs uppercase tracking-wider shadow-md cursor-pointer"
+                className="w-full bg-[#B5121B] hover:bg-[#8E0D14] text-white font-black py-3.5 rounded-2xl text-xs uppercase tracking-wider shadow-lg cursor-pointer"
               >
                 {savingProfile ? 'Saving Changes...' : 'Save Profile Settings'}
               </button>

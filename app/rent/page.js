@@ -71,20 +71,24 @@ export default function RentPage() {
     setCurrentImgIndex(0);
   };
 
+  const allTowers = Array.from(
+    new Set([...(EMAAR_TOWERS || []), 'Pearl Tower 3', 'Park Edge'])
+  );
+
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
+    <div className="min-h-screen bg-white text-[#111111] flex flex-col font-sans selection:bg-[#B5121B] selection:text-white">
       <Navbar />
 
       {/* Header Banner */}
       <section className="bg-white border-b border-slate-200 py-10 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto space-y-2">
-          <span className="text-[10px] font-black uppercase tracking-widest text-[#38bdf8] bg-sky-50 px-3 py-1 rounded-full border border-sky-100 inline-block">
+        <div className="max-w-6xl mx-auto space-y-2.5">
+          <span className="text-[10px] font-black uppercase tracking-widest text-white bg-[#B5121B] px-3 py-1 rounded-full inline-block shadow-sm">
             Verified Rental Directory
           </span>
-          <h1 className="text-2xl sm:text-3xl font-black text-black uppercase tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#111111] uppercase tracking-tight">
             Emaar Crescent Bay Karachi — Towers Rent Directory
           </h1>
-          <p className="text-xs text-slate-500 font-bold uppercase tracking-wider">
+          <p className="text-xs text-[#555555] font-bold uppercase tracking-wider">
             Tower-wise luxury rental units managed by {ESTATE_NAME}
           </p>
         </div>
@@ -95,41 +99,41 @@ export default function RentPage() {
         {loading ? (
           <ListingSkeleton count={4} />
         ) : (
-          EMAAR_TOWERS.map((towerName) => {
+          allTowers.map((towerName) => {
             const towerAds = properties.filter(p => p.tower_name === towerName);
             const isOpen = Boolean(openTowers[towerName]);
 
             return (
-              <div key={towerName} className="space-y-2">
+              <div key={towerName} className="space-y-2.5">
                 {/* Tower Accordion Bar */}
                 <button
                   type="button"
                   onClick={() => toggleTower(towerName)}
-                  className="w-full bg-[#e8f1f8] hover:bg-[#dce9f5] border border-sky-100/80 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between shadow-sm transition-all cursor-pointer select-none"
+                  className="w-full bg-[#111111] hover:bg-[#1C1C1C] border border-[#B5121B]/35 hover:border-[#B5121B] rounded-2xl p-3.5 sm:p-4 flex items-center justify-between shadow-md transition-all cursor-pointer select-none group"
                 >
                   <div className="flex items-center gap-3.5">
-                    <span className="bg-[#0f172a] text-[#fcd34d] text-xs font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider shadow-sm flex items-center">
+                    <span className="bg-[#B5121B] text-white text-xs font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider shadow-sm flex items-center">
                       {towerAds.length} Ads
                     </span>
-                    <span className="text-sm sm:text-base font-black text-[#0f172a] uppercase tracking-wide">
+                    <span className="text-sm sm:text-base font-black text-white group-hover:text-[#ff3b46] uppercase tracking-wide transition-colors">
                       {towerName}
                     </span>
                   </div>
 
-                  <div className="text-slate-600 p-1">
+                  <div className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-[#B5121B] flex items-center justify-center text-white transition-colors">
                     {isOpen ? (
-                      <ChevronUp className="w-5 h-5 text-slate-800 transition-transform" />
+                      <ChevronUp className="w-4 h-4 transition-transform" />
                     ) : (
-                      <ChevronDown className="w-5 h-5 text-slate-800 transition-transform" />
+                      <ChevronDown className="w-4 h-4 transition-transform" />
                     )}
                   </div>
                 </button>
 
                 {/* Expanded Ads List */}
                 {isOpen && (
-                  <div className="pl-2 sm:pl-4 space-y-2.5 pt-1">
+                  <div className="pl-2 sm:pl-4 space-y-3 pt-1">
                     {towerAds.length === 0 ? (
-                      <div className="p-4 bg-white rounded-xl border border-dashed border-slate-200 text-xs font-bold text-slate-400 uppercase text-center">
+                      <div className="p-4 bg-slate-50 rounded-xl border border-dashed border-slate-300 text-xs font-bold text-[#555555] uppercase text-center">
                         Is tower me filhal koi rental ad available nahi hai.
                       </div>
                     ) : (
@@ -141,38 +145,37 @@ export default function RentPage() {
                           <div
                             key={ad.id}
                             onClick={() => openModal(ad)}
-                            className="bg-white border border-slate-200 hover:border-[#38bdf8] rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all hover:shadow-md cursor-pointer group"
+                            className="bg-white border border-slate-200 hover:border-[#B5121B] rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all shadow-sm hover:shadow-lg cursor-pointer group"
                           >
                             {/* Left Details */}
                             <div className="space-y-1.5 flex-1">
                               <div className="flex items-center gap-2">
-                                <span className="text-[10px] font-black uppercase text-[#38bdf8] bg-sky-50 px-2 py-0.5 rounded">
+                                <span className="text-[10px] font-black uppercase text-white bg-[#B5121B] px-2.5 py-0.5 rounded">
                                   {ad.unit_type}
                                 </span>
-                                <span className="text-[10px] font-bold text-slate-400">
+                                <span className="text-[10px] font-bold text-[#555555] bg-slate-100 px-2 py-0.5 rounded">
                                   Floor {ad.floor_number || 1}
                                 </span>
                               </div>
 
-                              <h3 className="text-sm sm:text-base font-black text-slate-900 uppercase group-hover:text-[#0284c7] transition-colors">
+                              <h3 className="text-sm sm:text-base font-black text-[#111111] uppercase group-hover:text-[#B5121B] transition-colors">
                                 {ad.title}
                               </h3>
 
-                              {/* Dynamic Poster Name (No "Admin:" label) */}
-                              <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600">
-                                <UserCheck className="w-3.5 h-3.5 text-[#38bdf8]" />
+                              <div className="flex items-center gap-1.5 text-xs font-bold text-[#444444]">
+                                <UserCheck className="w-3.5 h-3.5 text-[#B5121B]" />
                                 <span>{posterName} ({ESTATE_NAME})</span>
                               </div>
 
-                              <div className="flex items-center gap-4 text-xs font-bold text-slate-500 pt-0.5">
+                              <div className="flex items-center gap-4 text-xs font-bold text-[#555555] pt-0.5">
                                 <span className="flex items-center gap-1">
-                                  <Bed className="w-3.5 h-3.5 text-slate-400" /> {ad.bedrooms || 2} Bed
+                                  <Bed className="w-3.5 h-3.5 text-[#B5121B]" /> {ad.bedrooms || 2} Bed
                                 </span>
                                 <span className="flex items-center gap-1">
-                                  <Bath className="w-3.5 h-3.5 text-slate-400" /> {ad.bathrooms || 2} Bath
+                                  <Bath className="w-3.5 h-3.5 text-[#B5121B]" /> {ad.bathrooms || 2} Bath
                                 </span>
                                 <span className="flex items-center gap-1">
-                                  <Maximize2 className="w-3.5 h-3.5 text-slate-400" /> {ad.area_sqft} Sq. Ft
+                                  <Maximize2 className="w-3.5 h-3.5 text-[#B5121B]" /> {ad.area_sqft} Sq. Ft
                                 </span>
                               </div>
                             </div>
@@ -180,8 +183,8 @@ export default function RentPage() {
                             {/* Right Price & Buttons */}
                             <div className="flex flex-col sm:flex-row md:flex-col items-start md:items-end justify-between gap-3 w-full md:w-auto pt-3 md:pt-0 border-t md:border-t-0 border-slate-100 flex-shrink-0">
                               <div className="text-left md:text-right">
-                                <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider block">Monthly Rent</span>
-                                <span className="text-base sm:text-lg font-black text-slate-950">
+                                <span className="text-[10px] font-black uppercase text-[#555555] tracking-wider block">Monthly Rent</span>
+                                <span className="text-base sm:text-lg font-black text-[#111111]">
                                   PKR {Number(ad.price_pkr).toLocaleString()} / Month
                                 </span>
                               </div>
@@ -191,15 +194,15 @@ export default function RentPage() {
                                   href={`https://wa.me/${formatWhatsAppPhone(posterPhone)}?text=AOA%20${encodeURIComponent(posterName)},%20I%20am%20inquiring%20about%20Rent%20unit:%20${encodeURIComponent(ad.title)}%20(${encodeURIComponent(ad.tower_name)}).`}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="bg-[#38bdf8] hover:bg-[#0ea5e9] text-white font-black px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-sm active:scale-95 transition-all"
+                                  className="bg-[#B5121B] hover:bg-[#8E0D14] text-white font-black px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-sm active:scale-95 transition-all"
                                 >
                                   <MessageSquare className="w-3.5 h-3.5" /> WhatsApp
                                 </a>
                                 <a
                                   href={`tel:${posterPhone}`}
-                                  className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-black px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider flex items-center gap-1.5 transition-all active:scale-95"
+                                  className="bg-[#111111] hover:bg-[#262626] text-white font-black px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider flex items-center gap-1.5 transition-all active:scale-95"
                                 >
-                                  <Phone className="w-3.5 h-3.5" /> Call
+                                  <Phone className="w-3.5 h-3.5 text-[#ff3b46]" /> Call
                                 </a>
                               </div>
                             </div>
@@ -217,19 +220,19 @@ export default function RentPage() {
 
       {/* Detail Modal Popup */}
       {selectedAd && (
-        <div className="fixed inset-0 z-[99999] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-fadeIn">
-          <div className="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl border border-white/60 overflow-hidden my-auto">
+        <div className="fixed inset-0 z-[99999] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-fadeIn">
+          <div className="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
             <button
               type="button"
               onClick={closeModal}
-              className="absolute top-4 right-4 z-50 bg-black/75 hover:bg-black text-white p-2.5 rounded-full transition-transform active:scale-90 cursor-pointer shadow-lg"
+              className="absolute top-4 right-4 z-50 bg-[#111111] hover:bg-[#B5121B] text-white p-2.5 rounded-full transition-colors active:scale-90 cursor-pointer shadow-lg"
               title="Close Ad"
             >
               <X className="w-5 h-5" />
             </button>
 
             {/* Image Slider */}
-            <div className="relative w-full h-64 sm:h-96 bg-black select-none">
+            <div className="relative w-full h-64 sm:h-96 bg-[#111111] select-none">
               {getAdImages(selectedAd).length > 0 && (
                 <img
                   src={getAdImages(selectedAd)[currentImgIndex]}
@@ -243,18 +246,18 @@ export default function RentPage() {
                   <button
                     type="button"
                     onClick={() => setCurrentImgIndex(prev => (prev - 1 + getAdImages(selectedAd).length) % getAdImages(selectedAd).length)}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full cursor-pointer"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 bg-[#111111]/80 hover:bg-[#B5121B] text-white p-2 rounded-full cursor-pointer transition-colors"
                   >
                     <ChevronLeft className="w-6 h-6" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setCurrentImgIndex(prev => (prev + 1) % getAdImages(selectedAd).length)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 bg-[#111111]/80 hover:bg-[#B5121B] text-white p-2 rounded-full cursor-pointer transition-colors"
                   >
                     <ChevronRight className="w-6 h-6" />
                   </button>
-                  <span className="absolute bottom-3 right-3 bg-black/75 text-white text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-wider">
+                  <span className="absolute bottom-3 right-3 bg-[#111111]/85 text-white text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-wider">
                     {currentImgIndex + 1} / {getAdImages(selectedAd).length} Photos
                   </span>
                 </>
@@ -264,57 +267,57 @@ export default function RentPage() {
             {/* Modal Body */}
             <div className="p-6 sm:p-8 space-y-4 max-h-[50vh] overflow-y-auto">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-black uppercase text-[#38bdf8] bg-sky-50 px-2.5 py-0.5 rounded border border-sky-100 flex items-center gap-1">
-                  <Building2 className="w-3 h-3" /> {selectedAd.tower_name}
+                <span className="text-[10px] font-black uppercase text-white bg-[#111111] px-2.5 py-0.5 rounded flex items-center gap-1">
+                  <Building2 className="w-3 h-3 text-[#B5121B]" /> {selectedAd.tower_name}
                 </span>
-                <span className="text-[10px] font-bold uppercase text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded">
+                <span className="text-[10px] font-bold uppercase text-[#111111] bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded">
                   {selectedAd.unit_type}
                 </span>
-                <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded">
+                <span className="text-[10px] font-black text-white bg-[#B5121B] px-2.5 py-0.5 rounded">
                   Floor {selectedAd.floor_number || 1}
                 </span>
               </div>
 
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900 uppercase tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-black text-[#111111] uppercase tracking-tight">
                 {selectedAd.title}
               </h2>
 
-              <div className="flex items-center gap-1.5 text-xs text-slate-500 font-semibold">
-                <MapPin className="w-4 h-4 text-[#38bdf8]" /> Crescent Bay, DHA Phase 8, Karachi, Pakistan
+              <div className="flex items-center gap-1.5 text-xs text-[#555555] font-semibold">
+                <MapPin className="w-4 h-4 text-[#B5121B]" /> Crescent Bay, DHA Phase 8, Karachi, Pakistan
               </div>
 
               {/* Dynamic Poster Attribution */}
-              <div className="p-3 bg-sky-50/60 rounded-xl border border-sky-100 flex items-center gap-2 text-xs font-black text-slate-800">
-                <UserCheck className="w-4 h-4 text-[#38bdf8]" />
+              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center gap-2 text-xs font-black text-[#111111]">
+                <UserCheck className="w-4 h-4 text-[#B5121B]" />
                 <span>Verified Rental Listing by {getPosterName(selectedAd)} ({ESTATE_NAME})</span>
               </div>
 
-              <div className="grid grid-cols-3 gap-3 p-3 bg-slate-50 rounded-2xl border border-slate-100 text-center">
+              <div className="grid grid-cols-3 gap-3 p-3.5 bg-[#111111] rounded-2xl text-center text-white">
                 <div>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase block">Bedrooms</span>
-                  <span className="text-sm font-black text-slate-900">{selectedAd.bedrooms || 2} Bed</span>
+                  <span className="text-[10px] font-bold text-[#CCCCCC] uppercase block">Bedrooms</span>
+                  <span className="text-sm font-black text-white">{selectedAd.bedrooms || 2} Bed</span>
+                </div>
+                <div className="border-x border-white/15">
+                  <span className="text-[10px] font-bold text-[#CCCCCC] uppercase block">Bathrooms</span>
+                  <span className="text-sm font-black text-white">{selectedAd.bathrooms || 2} Bath</span>
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase block">Bathrooms</span>
-                  <span className="text-sm font-black text-slate-900">{selectedAd.bathrooms || 2} Bath</span>
-                </div>
-                <div>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase block">Area Size</span>
-                  <span className="text-sm font-black text-slate-900">{selectedAd.area_sqft} Sq. Ft</span>
+                  <span className="text-[10px] font-bold text-[#CCCCCC] uppercase block">Area Size</span>
+                  <span className="text-sm font-black text-white">{selectedAd.area_sqft} Sq. Ft</span>
                 </div>
               </div>
 
               <div className="space-y-1 pt-1">
-                <span className="text-xs font-black uppercase text-slate-900 tracking-wider block">Description</span>
-                <p className="text-xs text-slate-600 leading-relaxed font-medium">
+                <span className="text-xs font-black uppercase text-[#111111] tracking-wider block">Description</span>
+                <p className="text-xs text-[#444444] leading-relaxed font-medium">
                   {selectedAd.description || `Luxury seafront rental apartment at ${selectedAd.tower_name}, Crescent Bay, DHA Phase 8 Karachi. Featuring ocean views, complete privacy, dedicated parking, and premium facilities.`}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Monthly Rent</span>
-                  <span className="text-xl sm:text-2xl font-black text-slate-950">
+                  <span className="text-[10px] font-bold text-[#555555] uppercase tracking-wider block">Monthly Rent</span>
+                  <span className="text-xl sm:text-2xl font-black text-[#111111]">
                     PKR {Number(selectedAd.price_pkr).toLocaleString()} / Month
                   </span>
                 </div>
@@ -322,15 +325,15 @@ export default function RentPage() {
                 <div className="flex items-center gap-2.5 w-full sm:w-auto">
                   <a
                     href={`tel:${getPosterPhone(selectedAd)}`}
-                    className="flex-1 sm:flex-none h-11 px-5 bg-slate-100 hover:bg-slate-200 text-slate-900 font-black rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
+                    className="flex-1 sm:flex-none h-11 px-5 bg-[#111111] hover:bg-[#262626] text-white font-black rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
                   >
-                    <Phone className="w-4 h-4" /> Call
+                    <Phone className="w-4 h-4 text-[#ff3b46]" /> Call
                   </a>
                   <a
                     href={`https://wa.me/${formatWhatsAppPhone(getPosterPhone(selectedAd))}?text=AOA%20${encodeURIComponent(getPosterName(selectedAd))},%20I%20am%20inquiring%20about%20Rent%20unit:%20${encodeURIComponent(selectedAd.title)}%20(${encodeURIComponent(selectedAd.tower_name)}).`}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex-1 sm:flex-none h-11 px-5 bg-[#38bdf8] hover:bg-[#0ea5e9] text-white font-black rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
+                    className="flex-1 sm:flex-none h-11 px-5 bg-[#B5121B] hover:bg-[#8E0D14] text-white font-black rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
                   >
                     <MessageSquare className="w-4 h-4" /> WhatsApp
                   </a>

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Building2, Key, ChevronRight } from 'lucide-react';
+import { Building2, Key } from 'lucide-react';
 
 export default function ExploreTabs({ onSelectCategory }) {
   // Card 1 (Sale) active sub-tab
@@ -74,25 +74,25 @@ export default function ExploreTabs({ onSelectCategory }) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
         
         {/* CARD 1: APARTMENTS FOR SALE */}
-        <div className="bg-white rounded-[32px] p-6 sm:p-8 shadow-[0_10px_35px_rgba(0,0,0,0.04)] border border-slate-100 flex flex-col justify-between relative group">
+        <div className="bg-[#111111] rounded-[32px] p-6 sm:p-8 shadow-xl border border-[#B5121B]/40 flex flex-col justify-between relative group">
           <div>
             {/* Header */}
             <div className="flex items-center gap-3.5 mb-5">
-              <div className="w-12 h-12 rounded-2xl bg-sky-50 flex items-center justify-center text-[#38bdf8] flex-shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-[#B5121B] flex items-center justify-center text-white flex-shrink-0 shadow-md">
                 <Building2 className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg sm:text-xl font-black text-black tracking-tight uppercase">
+                <h3 className="text-lg sm:text-xl font-black text-white tracking-tight uppercase">
                   Apartments for Sale
                 </h3>
-                <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                <p className="text-[11px] font-bold text-[#CCCCCC] uppercase tracking-wider">
                   Verified Crescent Bay Inventory
                 </p>
               </div>
             </div>
 
             {/* Nav Tabs */}
-            <div className="flex items-center gap-6 border-b border-slate-100 pb-3 mb-6">
+            <div className="flex items-center gap-6 border-b border-white/15 pb-3 mb-6">
               {['Popular', 'Type', 'Area Size'].map((tab) => (
                 <button
                   key={tab}
@@ -100,13 +100,13 @@ export default function ExploreTabs({ onSelectCategory }) {
                   onClick={() => setSaleTab(tab)}
                   className={`text-xs font-black uppercase tracking-wider transition-all relative pb-2 cursor-pointer ${
                     saleTab === tab
-                      ? 'text-black font-black'
-                      : 'text-slate-400 hover:text-slate-700'
+                      ? 'text-[#B5121B] font-black'
+                      : 'text-[#CCCCCC] hover:text-white'
                   }`}
                 >
                   {tab}
                   {saleTab === tab && (
-                    <span className="absolute left-0 bottom-[-13px] w-full h-[2.5px] bg-[#38bdf8] rounded-full" />
+                    <span className="absolute left-0 bottom-[-13px] w-full h-[2.5px] bg-[#B5121B] rounded-full" />
                   )}
                 </button>
               ))}
@@ -118,12 +118,12 @@ export default function ExploreTabs({ onSelectCategory }) {
                 <div
                   key={idx}
                   onClick={() => handleCardClick('SALE', saleTab, item)}
-                  className="bg-white border border-slate-200/90 hover:border-[#38bdf8] rounded-2xl p-4 text-center cursor-pointer transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 flex flex-col items-center justify-center min-h-[90px]"
+                  className="bg-white hover:bg-[#B5121B] border border-slate-200 hover:border-[#B5121B] rounded-2xl p-4 text-center cursor-pointer transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 flex flex-col items-center justify-center min-h-[90px] group/card"
                 >
-                  <span className="text-xs sm:text-sm font-black text-slate-900 leading-tight">
+                  <span className="text-xs sm:text-sm font-black text-[#111111] group-hover/card:text-white leading-tight transition-colors">
                     {item.title}
                   </span>
-                  <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-1">
+                  <span className="text-[9px] font-bold text-[#555555] group-hover/card:text-white/90 uppercase tracking-widest mt-1 transition-colors">
                     {item.subtitle}
                   </span>
                 </div>
@@ -133,31 +133,31 @@ export default function ExploreTabs({ onSelectCategory }) {
 
           {/* Dots Indicator */}
           <div className="flex justify-center items-center gap-1.5 mt-6">
-            <span className="w-4 h-1.5 rounded-full bg-[#38bdf8]"></span>
-            <span className="w-1.5 h-1.5 rounded-full bg-slate-200"></span>
+            <span className="w-4 h-1.5 rounded-full bg-[#B5121B]"></span>
+            <span className="w-1.5 h-1.5 rounded-full bg-white/30"></span>
           </div>
         </div>
 
         {/* CARD 2: LUXURY RENTALS */}
-        <div className="bg-white rounded-[32px] p-6 sm:p-8 shadow-[0_10px_35px_rgba(0,0,0,0.04)] border border-slate-100 flex flex-col justify-between relative group">
+        <div className="bg-[#111111] rounded-[32px] p-6 sm:p-8 shadow-xl border border-[#B5121B]/40 flex flex-col justify-between relative group">
           <div>
             {/* Header */}
             <div className="flex items-center gap-3.5 mb-5">
-              <div className="w-12 h-12 rounded-2xl bg-sky-50 flex items-center justify-center text-[#38bdf8] flex-shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-[#B5121B] flex items-center justify-center text-white flex-shrink-0 shadow-md">
                 <Key className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg sm:text-xl font-black text-black tracking-tight uppercase">
+                <h3 className="text-lg sm:text-xl font-black text-white tracking-tight uppercase">
                   Luxury for Rent
                 </h3>
-                <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                <p className="text-[11px] font-bold text-[#CCCCCC] uppercase tracking-wider">
                   Furnished & Sea-Facing Residences
                 </p>
               </div>
             </div>
 
             {/* Nav Tabs */}
-            <div className="flex items-center gap-6 border-b border-slate-100 pb-3 mb-6">
+            <div className="flex items-center gap-6 border-b border-white/15 pb-3 mb-6">
               {['Popular', 'Type', 'Area Size'].map((tab) => (
                 <button
                   key={tab}
@@ -165,13 +165,13 @@ export default function ExploreTabs({ onSelectCategory }) {
                   onClick={() => setRentTab(tab)}
                   className={`text-xs font-black uppercase tracking-wider transition-all relative pb-2 cursor-pointer ${
                     rentTab === tab
-                      ? 'text-black font-black'
-                      : 'text-slate-400 hover:text-slate-700'
+                      ? 'text-[#B5121B] font-black'
+                      : 'text-[#CCCCCC] hover:text-white'
                   }`}
                 >
                   {tab}
                   {rentTab === tab && (
-                    <span className="absolute left-0 bottom-[-13px] w-full h-[2.5px] bg-[#38bdf8] rounded-full" />
+                    <span className="absolute left-0 bottom-[-13px] w-full h-[2.5px] bg-[#B5121B] rounded-full" />
                   )}
                 </button>
               ))}
@@ -183,12 +183,12 @@ export default function ExploreTabs({ onSelectCategory }) {
                 <div
                   key={idx}
                   onClick={() => handleCardClick('RENT', rentTab, item)}
-                  className="bg-white border border-slate-200/90 hover:border-[#38bdf8] rounded-2xl p-4 text-center cursor-pointer transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 flex flex-col items-center justify-center min-h-[90px]"
+                  className="bg-white hover:bg-[#B5121B] border border-slate-200 hover:border-[#B5121B] rounded-2xl p-4 text-center cursor-pointer transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 flex flex-col items-center justify-center min-h-[90px] group/card"
                 >
-                  <span className="text-xs sm:text-sm font-black text-slate-900 leading-tight">
+                  <span className="text-xs sm:text-sm font-black text-[#111111] group-hover/card:text-white leading-tight transition-colors">
                     {item.title}
                   </span>
-                  <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-1">
+                  <span className="text-[9px] font-bold text-[#555555] group-hover/card:text-white/90 uppercase tracking-widest mt-1 transition-colors">
                     {item.subtitle}
                   </span>
                 </div>
@@ -198,8 +198,8 @@ export default function ExploreTabs({ onSelectCategory }) {
 
           {/* Dots Indicator */}
           <div className="flex justify-center items-center gap-1.5 mt-6">
-            <span className="w-4 h-1.5 rounded-full bg-[#38bdf8]"></span>
-            <span className="w-1.5 h-1.5 rounded-full bg-slate-200"></span>
+            <span className="w-4 h-1.5 rounded-full bg-[#B5121B]"></span>
+            <span className="w-1.5 h-1.5 rounded-full bg-white/30"></span>
           </div>
         </div>
 
