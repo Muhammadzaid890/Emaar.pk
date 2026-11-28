@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+
 import CustomSelect from '@/components/CustomSelect';
 import { EMAAR_TOWERS } from '@/lib/constants';
 import { 
@@ -274,7 +274,7 @@ export default function ContactPage() {
         </div>
       </main>
 
-      <Footer />
+     
     </div>
   );
 }

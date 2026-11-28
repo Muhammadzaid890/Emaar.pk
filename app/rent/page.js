@@ -14,6 +14,10 @@ const DEFAULT_POSTER_NAME = "Zeeshan Khursheed";
 const ESTATE_NAME = "Sadaf Estate";
 const DEFAULT_PHONE = "03331234201";
 
+const accordionGradientStyle = {
+  background: 'linear-gradient(135deg, #0D0D0D 0%, #1F080A 55%, #6E0B10 85%, #B5121B 100%)',
+};
+
 export default function RentPage() {
   const [properties, setProperties] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -105,22 +109,23 @@ export default function RentPage() {
 
             return (
               <div key={towerName} className="space-y-2.5">
-                {/* Tower Accordion Bar */}
+                {/* Tower Gradient Accordion Bar */}
                 <button
                   type="button"
                   onClick={() => toggleTower(towerName)}
-                  className="w-full bg-[#111111] hover:bg-[#1C1C1C] border border-[#B5121B]/35 hover:border-[#B5121B] rounded-2xl p-3.5 sm:p-4 flex items-center justify-between shadow-md transition-all cursor-pointer select-none group"
+                  style={accordionGradientStyle}
+                  className="w-full border border-[#B5121B]/45 hover:border-[#ff3b46] rounded-2xl p-3.5 sm:p-4 flex items-center justify-between shadow-lg hover:shadow-xl transition-all cursor-pointer select-none group"
                 >
                   <div className="flex items-center gap-3.5">
-                    <span className="bg-[#B5121B] text-white text-xs font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider shadow-sm flex items-center">
+                    <span className="bg-white text-[#B5121B] text-xs font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider shadow-sm flex items-center">
                       {towerAds.length} Ads
                     </span>
-                    <span className="text-sm sm:text-base font-black text-white group-hover:text-[#ff3b46] uppercase tracking-wide transition-colors">
+                    <span className="text-sm sm:text-base font-black text-white uppercase tracking-wide">
                       {towerName}
                     </span>
                   </div>
 
-                  <div className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-[#B5121B] flex items-center justify-center text-white transition-colors">
+                  <div className="w-8 h-8 rounded-full bg-black/40 group-hover:bg-white text-white group-hover:text-[#B5121B] border border-white/20 flex items-center justify-center transition-all">
                     {isOpen ? (
                       <ChevronUp className="w-4 h-4 transition-transform" />
                     ) : (

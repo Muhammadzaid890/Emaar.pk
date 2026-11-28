@@ -18,7 +18,6 @@ export default function SearchBar({ onSearch }) {
   const [activeMenu, setActiveMenu] = useState(null);
   const containerRef = useRef(null);
 
-  // Merge existing towers with Pearl Tower 3 and Park Edge (avoiding duplicates)
   const allTowers = Array.from(
     new Set([
       ...(EMAAR_TOWERS || []),
@@ -75,7 +74,10 @@ export default function SearchBar({ onSearch }) {
     <div ref={containerRef} className="w-full max-w-5xl mx-auto relative z-50 select-none">
       <form
         onSubmit={handleSearchSubmit}
-        className="bg-[#111111]/95 backdrop-blur-xl p-3.5 sm:p-5 rounded-[32px] shadow-[0_20px_50px_rgba(0,0,0,0.45)] border border-[#B5121B]/40 space-y-3 relative z-40"
+        style={{
+          background: 'linear-gradient(135deg, #0D0D0D 0%, #1F080A 55%, #6E0B10 85%, #B5121B 100%)',
+        }}
+        className="backdrop-blur-xl p-3.5 sm:p-5 rounded-[32px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-[#B5121B]/55 space-y-3 relative z-40"
       >
         {/* Top Row: Tower, Search Location / Keyword, Unit Type */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-3">
@@ -87,10 +89,10 @@ export default function SearchBar({ onSearch }) {
               onClick={() => handleToggle('tower')}
               className={`w-full h-12 px-4 rounded-full border transition-all flex items-center justify-between text-left cursor-pointer ${
                 activeMenu === 'tower'
-                  ? 'border-[#B5121B] bg-white ring-2 ring-[#B5121B]/30'
+                  ? 'border-[#B5121B] bg-white ring-2 ring-white/40'
                   : selectedTower
-                  ? 'border-[#B5121B] bg-white font-black'
-                  : 'border-slate-300 bg-white hover:border-[#B5121B]'
+                  ? 'border-white bg-white font-black'
+                  : 'border-white/70 bg-white hover:border-white'
               }`}
             >
               <div className="flex items-center gap-2.5 truncate">
@@ -113,7 +115,7 @@ export default function SearchBar({ onSearch }) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.98 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute left-0 top-14 w-full sm:w-72 bg-white rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.35)] border border-slate-200 p-2 z-[99999] max-h-64 overflow-y-auto"
+                  className="absolute left-0 top-14 w-full sm:w-72 bg-white rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.45)] border border-slate-200 p-2 z-[99999] max-h-64 overflow-y-auto"
                 >
                   <div
                     onClick={() => {
@@ -149,7 +151,7 @@ export default function SearchBar({ onSearch }) {
 
           {/* 2. Direct Search Input */}
           <div className="md:col-span-4 relative z-10">
-            <div className="w-full h-12 px-4 rounded-full border border-slate-300 bg-white hover:border-[#B5121B] focus-within:border-[#B5121B] focus-within:ring-2 focus-within:ring-[#B5121B]/30 transition-all flex items-center gap-2.5">
+            <div className="w-full h-12 px-4 rounded-full border border-white/70 bg-white hover:border-white focus-within:ring-2 focus-within:ring-white/40 transition-all flex items-center gap-2.5">
               <Search className="w-4 h-4 text-[#B5121B] flex-shrink-0" />
               <input
                 type="text"
@@ -177,10 +179,10 @@ export default function SearchBar({ onSearch }) {
               onClick={() => handleToggle('unit')}
               className={`w-full h-12 px-4 rounded-full border transition-all flex items-center justify-between text-left cursor-pointer ${
                 activeMenu === 'unit'
-                  ? 'border-[#B5121B] bg-white ring-2 ring-[#B5121B]/30'
+                  ? 'border-[#B5121B] bg-white ring-2 ring-white/40'
                   : selectedUnit
-                  ? 'border-[#B5121B] bg-white font-black'
-                  : 'border-slate-300 bg-white hover:border-[#B5121B]'
+                  ? 'border-white bg-white font-black'
+                  : 'border-white/70 bg-white hover:border-white'
               }`}
             >
               <div className="flex items-center gap-2.5 truncate">
@@ -203,7 +205,7 @@ export default function SearchBar({ onSearch }) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.98 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute right-0 top-14 w-full sm:w-72 bg-white rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.35)] border border-slate-200 p-2 z-[99999] max-h-64 overflow-y-auto"
+                  className="absolute right-0 top-14 w-full sm:w-72 bg-white rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.45)] border border-slate-200 p-2 z-[99999] max-h-64 overflow-y-auto"
                 >
                   <div
                     onClick={() => {
@@ -248,10 +250,10 @@ export default function SearchBar({ onSearch }) {
               onClick={() => handleToggle('area')}
               className={`w-full h-12 px-4 rounded-full border transition-all flex items-center justify-between text-left cursor-pointer ${
                 activeMenu === 'area'
-                  ? 'border-[#B5121B] bg-white ring-2 ring-[#B5121B]/30'
+                  ? 'border-[#B5121B] bg-white ring-2 ring-white/40'
                   : selectedArea
-                  ? 'border-[#B5121B] bg-white font-black'
-                  : 'border-slate-300 bg-white hover:border-[#B5121B]'
+                  ? 'border-white bg-white font-black'
+                  : 'border-white/70 bg-white hover:border-white'
               }`}
             >
               <div className="flex items-center gap-2.5 truncate">
@@ -274,7 +276,7 @@ export default function SearchBar({ onSearch }) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.98 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute left-0 top-14 w-full sm:w-72 bg-white rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.35)] border border-slate-200 p-2 z-[99999] max-h-64 overflow-y-auto"
+                  className="absolute left-0 top-14 w-full sm:w-72 bg-white rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.45)] border border-slate-200 p-2 z-[99999] max-h-64 overflow-y-auto"
                 >
                   <div
                     onClick={() => {
@@ -315,10 +317,10 @@ export default function SearchBar({ onSearch }) {
               onClick={() => handleToggle('price')}
               className={`w-full h-12 px-4 rounded-full border transition-all flex items-center justify-between text-left cursor-pointer ${
                 activeMenu === 'price'
-                  ? 'border-[#B5121B] bg-white ring-2 ring-[#B5121B]/30'
+                  ? 'border-[#B5121B] bg-white ring-2 ring-white/40'
                   : selectedPrice
-                  ? 'border-[#B5121B] bg-white font-black'
-                  : 'border-slate-300 bg-white hover:border-[#B5121B]'
+                  ? 'border-white bg-white font-black'
+                  : 'border-white/70 bg-white hover:border-white'
               }`}
             >
               <div className="flex items-center gap-2.5 truncate">
@@ -341,7 +343,7 @@ export default function SearchBar({ onSearch }) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.98 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute left-0 top-14 w-full sm:w-72 bg-white rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.35)] border border-slate-200 p-2 z-[99999] max-h-64 overflow-y-auto"
+                  className="absolute left-0 top-14 w-full sm:w-72 bg-white rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.45)] border border-slate-200 p-2 z-[99999] max-h-64 overflow-y-auto"
                 >
                   <div
                     onClick={() => {
@@ -379,7 +381,7 @@ export default function SearchBar({ onSearch }) {
           <div className="md:col-span-2 flex items-center gap-2 relative z-0">
             <button
               type="submit"
-              className="flex-1 h-12 bg-[#B5121B] hover:bg-[#8E0D14] active:scale-95 text-white font-black rounded-full text-xs uppercase tracking-widest transition-all shadow-md shadow-[#B5121B]/30 flex items-center justify-center cursor-pointer"
+              className="flex-1 h-12 bg-white hover:bg-slate-100 active:scale-95 text-[#B5121B] font-black rounded-full text-xs uppercase tracking-widest transition-all shadow-lg flex items-center justify-center cursor-pointer"
             >
               SEARCH
             </button>
@@ -389,7 +391,7 @@ export default function SearchBar({ onSearch }) {
                 type="button"
                 onClick={handleReset}
                 title="Reset filters"
-                className="w-12 h-12 flex-shrink-0 bg-white hover:bg-slate-100 text-[#B5121B] border border-slate-300 rounded-full flex items-center justify-center transition-all cursor-pointer"
+                className="w-12 h-12 flex-shrink-0 bg-black/60 hover:bg-black text-white border border-white/30 rounded-full flex items-center justify-center transition-all cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>
