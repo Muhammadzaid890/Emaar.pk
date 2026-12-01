@@ -154,6 +154,12 @@ export default function Footer() {
                   Rent Residences <ArrowUpRight className="w-3 h-3 text-[#ff3b46]" />
                 </Link>
               </li>
+               <li>
+                <Link href="/shops" className="hover:text-white transition-colors flex items-center justify-between">
+                  Commercial Shops<ArrowUpRight className="w-3 h-3 text-[#ff3b46]" />
+                </Link>
+              </li>
+
               <li>
                 <Link href="/contact" className="hover:text-white transition-colors flex items-center justify-between">
                   Consultancy <ArrowUpRight className="w-3 h-3 text-[#ff3b46]" />
