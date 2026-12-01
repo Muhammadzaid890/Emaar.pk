@@ -7,7 +7,7 @@ import {
   Building2, Shield, Users, PlusCircle, LayoutDashboard,
   Eye, MessageSquare, Phone, Trash2, LogOut, CheckCircle,
   Upload, Lock, Mail, UserPlus, ArrowLeft, RefreshCw,
-  Settings, Camera, Menu, X, User
+  Settings, Camera, Menu, X, User, Store, MapPin
 } from 'lucide-react';
 
 export default function DashboardPage() {
@@ -26,14 +26,21 @@ export default function DashboardPage() {
   const [purposeFilter, setPurposeFilter] = useState('ALL');
 
   const allTowers = Array.from(
-    new Set([...(EMAAR_TOWERS || []), 'Pearl Tower 3', 'Park Edge'])
+    new Set([
+      ...(EMAAR_TOWERS || []),
+      'Pearl Tower 3',
+      'Park Edge',
+      'Park Grand',
+    ])
   );
 
   const [adForm, setAdForm] = useState({
+    ad_kind: 'PROPERTY', // 'PROPERTY' | 'SHOP'
     title: '',
-    purpose: 'SALE',
+    purpose: 'SALE', // 'SALE' | 'RENT' | 'BOOKING'
     tower_name: allTowers[0] || 'The Views Tower 1',
     unit_type: 'Apartments',
+    custom_location: '',
     price_pkr: '',
     down_payment: '',
     monthly_installment: '',
@@ -242,18 +249,43 @@ export default function DashboardPage() {
     }
   };
 
+  const handleSelectAdKind = (kind) => {
+    if (kind === 'SHOP') {
+      setAdForm((prev) => ({
+        ...prev,
+        ad_kind: 'SHOP',
+        unit_type: 'Shop',
+        purpose: prev.purpose || 'SALE',
+      }));
+    } else {
+      setAdForm((prev) => ({
+        ...prev,
+        ad_kind: 'PROPERTY',
+        unit_type: prev.unit_type === 'Shop' ? 'Apartments' : prev.unit_type,
+      }));
+    }
+  };
+
   const handlePostAd = async (e) => {
     e.preventDefault();
     setSubmittingAd(true);
     try {
+      const isShop = adForm.ad_kind === 'SHOP';
+      const typedLocation = adForm.custom_location.trim();
+
       const payload = {
         ...adForm,
+        unit_type: isShop ? 'Shop' : adForm.unit_type,
+        is_shop: isShop,
+        custom_location: typedLocation,
+        location: typedLocation,
+        tower_name: isShop ? typedLocation || 'Commercial Shop' : adForm.tower_name,
         price_pkr: Number(adForm.price_pkr) || 0,
         down_payment: Number(adForm.down_payment) || 0,
         monthly_installment: Number(adForm.monthly_installment) || 0,
         area_sqft: Number(adForm.area_sqft) || 0,
-        bedrooms: Number(adForm.bedrooms) || 2,
-        bathrooms: Number(adForm.bathrooms) || 2,
+        bedrooms: isShop ? 0 : Number(adForm.bedrooms) || 2,
+        bathrooms: isShop ? 0 : Number(adForm.bathrooms) || 2,
         floor_number: Number(adForm.floor_number) || 1,
         image_url: adForm.images[0] || '',
         agent_id: user.id,
@@ -267,12 +299,14 @@ export default function DashboardPage() {
       const data = await res.json();
 
       if (data.success) {
-        showToast('Property published successfully!');
+        showToast(isShop ? 'Shop ad published successfully!' : 'Property published successfully!');
         setAdForm({
+          ad_kind: 'PROPERTY',
           title: '',
           purpose: 'SALE',
           tower_name: allTowers[0] || 'The Views Tower 1',
           unit_type: 'Apartments',
+          custom_location: '',
           price_pkr: '',
           down_payment: '',
           monthly_installment: '',
@@ -455,6 +489,8 @@ export default function DashboardPage() {
     ...(isAdmin ? [{ id: 'AGENTS', label: 'Agents Management', icon: Users, badge: agents.length }] : []),
     { id: 'SETTINGS', label: 'Profile Settings', icon: Settings },
   ];
+
+  const isShopAd = adForm.ad_kind === 'SHOP';
 
   return (
     <div
@@ -760,9 +796,9 @@ export default function DashboardPage() {
                 <table className="w-full text-left text-xs">
                   <thead style={{ backgroundColor: '#111111', color: '#FFFFFF' }} className="uppercase font-black">
                     <tr>
-                      <th className="py-3 px-4 rounded-l-xl">Property</th>
+                      <th className="py-3 px-4 rounded-l-xl">Property / Shop</th>
                       <th className="py-3 px-4">Purpose</th>
-                      <th className="py-3 px-4">Tower</th>
+                      <th className="py-3 px-4">Tower / Location</th>
                       <th className="py-3 px-4">Views</th>
                       <th className="py-3 px-4">WA / Calls</th>
                       <th className="py-3 px-4 text-right rounded-r-xl">Action</th>
@@ -771,13 +807,22 @@ export default function DashboardPage() {
                   <tbody className="divide-y divide-slate-200">
                     {filteredProperties.map((item) => (
                       <tr key={item.id} className="hover:bg-slate-50">
-                        <td className="py-3.5 px-4 font-black text-[#111111]">{item.title}</td>
+                        <td className="py-3.5 px-4 font-black text-[#111111]">
+                          {item.title}
+                          {(item.is_shop || String(item.unit_type || '').toUpperCase().includes('SHOP')) && (
+                            <span className="ml-2 bg-[#111111] text-white px-2 py-0.5 rounded text-[9px] uppercase">
+                              Shop
+                            </span>
+                          )}
+                        </td>
                         <td className="py-3.5 px-4">
                           <span className="bg-[#B5121B] text-white px-2.5 py-1 rounded-md font-black text-[10px]">
                             {item.purpose}
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 font-bold text-[#444444]">{item.tower_name}</td>
+                        <td className="py-3.5 px-4 font-bold text-[#444444]">
+                          {item.custom_location || item.location || item.tower_name}
+                        </td>
                         <td className="py-3.5 px-4 font-black text-[#111111]">{item.views_count || 0}</td>
                         <td className="py-3.5 px-4 font-bold text-[#444444]">
                           {item.whatsapp_clicks || 0} WA / {item.call_clicks || 0} Call
@@ -807,34 +852,75 @@ export default function DashboardPage() {
             className="rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm"
           >
             <h2 style={{ color: '#111111' }} className="text-lg font-black uppercase mb-6">
-              Post New Property Listing
+              Post New Ad
             </h2>
 
             <form onSubmit={handlePostAd} className="space-y-5">
-              <div className="grid grid-cols-3 gap-3">
-                {['SALE', 'RENT', 'BOOKING'].map((p) => (
+              {/* Step 1: Select Ad Type (Property or Shop) */}
+              <div>
+                <label className="block text-xs font-black uppercase text-[#111111] mb-2">
+                  Select Listing Type
+                </label>
+                <div className="grid grid-cols-2 gap-3">
                   <button
                     type="button"
-                    key={p}
-                    onClick={() => setAdForm({ ...adForm, purpose: p })}
-                    className={`py-3 rounded-xl text-xs font-black uppercase border transition-all cursor-pointer ${
-                      adForm.purpose === p
+                    onClick={() => handleSelectAdKind('PROPERTY')}
+                    className={`py-3 rounded-xl text-xs font-black uppercase border transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                      !isShopAd
+                        ? 'bg-[#111111] text-white border-[#111111]'
+                        : 'bg-slate-100 text-[#111111] border-slate-300 hover:border-[#B5121B]'
+                    }`}
+                  >
+                    <Building2 className="w-4 h-4" /> Property Ad
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleSelectAdKind('SHOP')}
+                    className={`py-3 rounded-xl text-xs font-black uppercase border transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                      isShopAd
                         ? 'bg-[#B5121B] text-white border-[#B5121B]'
                         : 'bg-slate-100 text-[#111111] border-slate-300 hover:border-[#B5121B]'
                     }`}
                   >
-                    {p === 'BOOKING' ? 'Booking Plan' : `For ${p}`}
+                    <Store className="w-4 h-4" /> Shop Ad
                   </button>
-                ))}
+                </div>
               </div>
 
+              {/* Step 2: Purpose (Sale / Rent / Booking) */}
+              <div>
+                <label className="block text-xs font-black uppercase text-[#111111] mb-2">
+                  {isShopAd ? 'Select Shop Category' : 'Select Purpose'}
+                </label>
+                <div className="grid grid-cols-3 gap-3">
+                  {['SALE', 'RENT', 'BOOKING'].map((p) => (
+                    <button
+                      type="button"
+                      key={p}
+                      onClick={() => setAdForm({ ...adForm, purpose: p })}
+                      className={`py-3 rounded-xl text-xs font-black uppercase border transition-all cursor-pointer ${
+                        adForm.purpose === p
+                          ? 'bg-[#B5121B] text-white border-[#B5121B]'
+                          : 'bg-slate-100 text-[#111111] border-slate-300 hover:border-[#B5121B]'
+                      }`}
+                    >
+                      {p === 'BOOKING' ? 'Booking' : p === 'RENT' ? 'Rent' : 'Sale'}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Title + Tower (for Property) OR Blank Custom Location Input (for Shop) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-black uppercase text-[#111111] mb-1">Ad Title</label>
+                  <label className="block text-xs font-black uppercase text-[#111111] mb-1">
+                    {isShopAd ? 'Shop Title' : 'Ad Title'}
+                  </label>
                   <input
                     type="text"
                     required
-                    placeholder="e.g. 3-Bed Seafront Luxury Apartment"
+                    placeholder={isShopAd ? 'e.g. Corner Commercial Shop' : 'e.g. 3-Bed Seafront Luxury Apartment'}
                     value={adForm.title}
                     onChange={(e) => setAdForm({ ...adForm, title: e.target.value })}
                     style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
@@ -842,19 +928,38 @@ export default function DashboardPage() {
                   />
                 </div>
 
-                <div>
-                  <label className="block text-xs font-black uppercase text-[#111111] mb-1">Tower Name</label>
-                  <select
-                    value={adForm.tower_name}
-                    onChange={(e) => setAdForm({ ...adForm, tower_name: e.target.value })}
-                    style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#B5121B]"
-                  >
-                    {allTowers.map((t) => (
-                      <option key={t} value={t}>{t}</option>
-                    ))}
-                  </select>
-                </div>
+                {isShopAd ? (
+                  <div>
+                    <label className="block text-xs font-black uppercase text-[#111111] mb-1">
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5 text-[#B5121B]" /> Location
+                      </span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder=""
+                      value={adForm.custom_location}
+                      onChange={(e) => setAdForm({ ...adForm, custom_location: e.target.value })}
+                      style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                      className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#B5121B]"
+                    />
+                  </div>
+                ) : (
+                  <div>
+                    <label className="block text-xs font-black uppercase text-[#111111] mb-1">Tower Name</label>
+                    <select
+                      value={adForm.tower_name}
+                      onChange={(e) => setAdForm({ ...adForm, tower_name: e.target.value })}
+                      style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                      className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#B5121B]"
+                    >
+                      {allTowers.map((t) => (
+                        <option key={t} value={t}>{t}</option>
+                      ))}
+                    </select>
+                  </div>
+                )}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -890,7 +995,7 @@ export default function DashboardPage() {
                   <label className="block text-xs font-black uppercase text-[#111111] mb-1">Floor Number</label>
                   <input
                     type="number"
-                    placeholder="e.g. 14"
+                    placeholder="e.g. Ground / 1"
                     value={adForm.floor_number}
                     onChange={(e) => setAdForm({ ...adForm, floor_number: e.target.value })}
                     style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
@@ -937,31 +1042,33 @@ export default function DashboardPage() {
                 </div>
               )}
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-black uppercase text-[#111111] mb-1">Bedrooms</label>
-                  <input
-                    type="number"
-                    value={adForm.bedrooms}
-                    onChange={(e) => setAdForm({ ...adForm, bedrooms: e.target.value })}
-                    style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold"
-                  />
+              {!isShopAd && (
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-black uppercase text-[#111111] mb-1">Bedrooms</label>
+                    <input
+                      type="number"
+                      value={adForm.bedrooms}
+                      onChange={(e) => setAdForm({ ...adForm, bedrooms: e.target.value })}
+                      style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                      className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-black uppercase text-[#111111] mb-1">Bathrooms</label>
+                    <input
+                      type="number"
+                      value={adForm.bathrooms}
+                      onChange={(e) => setAdForm({ ...adForm, bathrooms: e.target.value })}
+                      style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
+                      className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold"
+                    />
+                  </div>
                 </div>
-                <div>
-                  <label className="block text-xs font-black uppercase text-[#111111] mb-1">Bathrooms</label>
-                  <input
-                    type="number"
-                    value={adForm.bathrooms}
-                    onChange={(e) => setAdForm({ ...adForm, bathrooms: e.target.value })}
-                    style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold"
-                  />
-                </div>
-              </div>
+              )}
 
               <div>
-                <label className="block text-xs font-black uppercase text-[#111111] mb-1.5">Property Photos</label>
+                <label className="block text-xs font-black uppercase text-[#111111] mb-1.5">Photos</label>
                 <label className="flex items-center justify-center gap-2 border-2 border-dashed border-[#B5121B]/45 hover:border-[#B5121B] rounded-2xl p-5 cursor-pointer bg-slate-50">
                   <Upload className="w-5 h-5 text-[#B5121B]" />
                   <span className="text-xs font-black text-[#111111]">
@@ -984,7 +1091,7 @@ export default function DashboardPage() {
                 <textarea
                   rows="4"
                   required
-                  placeholder="Enter full property details, sea view, amenities..."
+                  placeholder={isShopAd ? 'Enter shop frontage, footfall, facilities...' : 'Enter full property details, sea view, amenities...'}
                   value={adForm.description}
                   onChange={(e) => setAdForm({ ...adForm, description: e.target.value })}
                   style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
@@ -997,7 +1104,7 @@ export default function DashboardPage() {
                 disabled={submittingAd || uploadingImg}
                 className="w-full bg-[#B5121B] hover:bg-[#8E0D14] text-white font-black py-4 rounded-2xl text-xs uppercase tracking-wider shadow-lg cursor-pointer"
               >
-                {submittingAd ? 'Publishing Listing...' : 'Publish Ad Now'}
+                {submittingAd ? 'Publishing Listing...' : isShopAd ? 'Publish Shop Ad Now' : 'Publish Ad Now'}
               </button>
             </form>
           </div>

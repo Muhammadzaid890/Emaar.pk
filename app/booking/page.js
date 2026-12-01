@@ -53,7 +53,7 @@ export default function BookingPage() {
   };
 
   const allTowers = Array.from(
-    new Set([...(EMAAR_TOWERS || []), 'Pearl Tower 3', 'Park Edge'])
+    new Set([...(EMAAR_TOWERS || []), 'Pearl Tower 3', 'Park Edge', 'Park Grand'])
   );
 
   const towerOptions = [

@@ -82,9 +82,10 @@ export default function SalePage() {
     setCurrentImgIndex(0);
   };
 
+  // Park Edge hata diya gaya hai; Pearl Tower 3 shamil hai
   const allTowers = Array.from(
-    new Set([...(EMAAR_TOWERS || []), 'Pearl Tower 3', 'Park Edge'])
-  );
+    new Set([...(EMAAR_TOWERS || []), 'Pearl Tower 3'])
+  ).filter((t) => t !== 'Park Edge');
 
   return (
     <div className="min-h-screen bg-white text-[#111111] flex flex-col font-sans selection:bg-[#B5121B] selection:text-white">

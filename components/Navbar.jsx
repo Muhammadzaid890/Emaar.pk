@@ -12,6 +12,7 @@ export default function Navbar() {
     { label: 'Booking', href: '/booking' },
     { label: 'Sale', href: '/sale' },
     { label: 'Rent', href: '/rent' },
+    { label: 'Shops', href: '/shops' },
     { label: 'Contact', href: '/contact' },
   ];
 
