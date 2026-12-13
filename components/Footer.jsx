@@ -7,8 +7,6 @@ import {
   ArrowUpRight, ShieldCheck 
 } from 'lucide-react';
 
-const OWNER_NAME = "Zeshan Khurshid";
-const ESTATE_NAME = "Sadaf Estate";
 const PHONE_NUMBER = "03331234201";
 const WHATSAPP_RAW = "923331234201";
 
@@ -75,7 +73,7 @@ export default function Footer() {
             <div className="flex items-center gap-2.5 p-3 bg-black/50 backdrop-blur-sm border border-white/15 rounded-2xl w-fit">
               <ShieldCheck className="w-4 h-4 text-[#ff3b46] flex-shrink-0" />
               <span className="text-[11px] font-black uppercase text-white">
-                Managed Exclusively By: <span className="text-[#ff3b46]">{OWNER_NAME}</span> ({ESTATE_NAME})
+                Verified Emaar Crescent Bay Property Desk
               </span>
             </div>
 
@@ -154,12 +152,11 @@ export default function Footer() {
                   Rent Residences <ArrowUpRight className="w-3 h-3 text-[#ff3b46]" />
                 </Link>
               </li>
-               <li>
+              <li>
                 <Link href="/shops" className="hover:text-white transition-colors flex items-center justify-between">
                   Commercial Shops<ArrowUpRight className="w-3 h-3 text-[#ff3b46]" />
                 </Link>
               </li>
-
               <li>
                 <Link href="/contact" className="hover:text-white transition-colors flex items-center justify-between">
                   Consultancy <ArrowUpRight className="w-3 h-3 text-[#ff3b46]" />
@@ -207,7 +204,7 @@ export default function Footer() {
 
             <div className="pt-2">
               <a
-                href={`https://wa.me/${WHATSAPP_RAW}?text=AOA%20Zeshan%20Bhai,%20I%20am%20inquiring%20about%20Emaar%20Crescent%20Bay%20properties.`}
+                href={`https://wa.me/${WHATSAPP_RAW}?text=AOA%2C%20I%20am%20inquiring%20about%20Emaar%20Crescent%20Bay%20properties.`}
                 target="_blank"
                 rel="noreferrer"
                 className="w-full bg-white hover:bg-slate-100 text-[#B5121B] font-black py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-all active:scale-95"
@@ -222,8 +219,6 @@ export default function Footer() {
         <div className="mt-12 pt-6 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-bold text-white/75">
           <p>© 2026 Emaar Crescent Bay Property Advisory. All Rights Reserved.</p>
           <div className="flex items-center gap-4">
-            <span>Powered by {ESTATE_NAME}</span>
-            <span>•</span>
             <Link href="/admin" className="text-white hover:underline uppercase">
               Admin / Agent Portal
             </Link>
