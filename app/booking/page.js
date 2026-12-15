@@ -11,7 +11,7 @@ import {
   CreditCard, Wallet 
 } from 'lucide-react';
 
-const DEFAULT_POSTER_NAME = "Zeeshan Khursheed";
+const DEFAULT_POSTER_NAME = "Clifton Properties";
 const DEFAULT_PHONE = "03331234201";
 
 export default function BookingPage() {

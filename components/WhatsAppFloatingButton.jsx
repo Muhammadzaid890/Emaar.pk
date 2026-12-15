@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 
-const OWNER_NAME = "Zeeshan Khursheed";
+const OWNER_NAME = "Clifton Properties";
 const PHONE_RAW = "923331234201"; // Official contact number
 const DEFAULT_MSG = "AOA Zeeshan Bhai, I am interested in Emaar Crescent Bay properties.";
 

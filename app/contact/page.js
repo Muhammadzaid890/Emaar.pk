@@ -10,8 +10,8 @@ import {
   Clock, ShieldCheck, Send, User, HelpCircle 
 } from 'lucide-react';
 
-const OWNER_NAME = "Zeshan Khurshid";
-const ESTATE_NAME = "Sadaf Estate";
+const OWNER_NAME = "Clifton Properties";
+const ESTATE_NAME = "Clifton Properties";
 const PHONE_NUMBER = "03331234201";
 const WHATSAPP_RAW = "923331234201";
 
@@ -43,7 +43,7 @@ export default function ContactPage() {
   const handleSubmit = (e) => {
     e.preventDefault();
     const encodedMsg = encodeURIComponent(
-      `AOA Zeshan Bhai,\n\nMy Name: ${form.name}\nContact: ${form.phone}\nRequirement: ${form.purpose}\nTower Preference: ${form.tower}\nDetails: ${form.message || 'Looking for available options'}`
+      `AOA Sir,\n\nMy Name: ${form.name}\nContact: ${form.phone}\nRequirement: ${form.purpose}\nTower Preference: ${form.tower}\nDetails: ${form.message || 'Looking for available options'}`
     );
     window.open(`https://wa.me/${WHATSAPP_RAW}?text=${encodedMsg}`, '_blank');
   };

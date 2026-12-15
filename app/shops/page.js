@@ -17,8 +17,8 @@ import {
   ChevronRight,
 } from 'lucide-react';
 
-const DEFAULT_POSTER_NAME = 'Zeeshan Khursheed';
-const ESTATE_NAME = 'Sadaf Estate';
+const DEFAULT_POSTER_NAME = 'Clifton Properties';
+const ESTATE_NAME = 'Clifton Properties';
 const DEFAULT_PHONE = '03331234201';
 
 export default function ShopsPage() {
