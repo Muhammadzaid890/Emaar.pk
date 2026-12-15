@@ -1,0 +1,340 @@
+/* =========================================================
+   EMAAR KARACHI — CINEMATIC LUXURY INTRO STYLES (BOLD VIDEO MASK)
+   ========================================================= */
+
+.emaar-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* Exact Accommodation Cards Red & Black Gradient */
+  background: linear-gradient(
+    90deg,
+    #0a0a0a 0%,
+    #140608 28%,
+    #4c090e 65%,
+    #9e0f17 100%
+  );
+  opacity: 0;
+  animation: introBgFadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+}
+
+.emaar-intro-overlay.is-exiting {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+/* Full-width Container taake text zyada se zyada bara dikhe */
+.emaar-intro-content {
+  width: 100%;
+  max-width: 1520px;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Large Masked Video Text Container */
+.emaar-video-text-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1420px;
+  aspect-ratio: 1400 / 260;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(20px) scale(0.96);
+  animation: textMaskReveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.65));
+}
+
+.emaar-masked-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Extra-Thick Bold Typography for EmaarKarachi.Pk */
+.emaar-clip-typography {
+  font-family: 'Arial Black', 'Montserrat', 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: 900;
+  font-size: 142px;
+  letter-spacing: -0.02em;
+  text-transform: none; /* Exact EmaarKarachi.Pk casing */
+}
+
+/* Video inside foreignObject — zoomed slightly for clear waves */
+.emaar-masked-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transform: scale(1.08);
+  filter: contrast(1.18) saturate(1.25) brightness(1.05);
+}
+
+/* Animated Sea Waves Fallback (Agar video file abhi folder mein na ho) */
+.emaar-video-fallback {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #87ceeb 0%,
+    #38a3a5 32%,
+    #026873 60%,
+    #013a4a 100%
+  );
+}
+
+.emaar-video-fallback::before,
+.emaar-video-fallback::after {
+  content: '';
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  height: 140%;
+  border-radius: 42%;
+  background: rgba(255, 255, 255, 0.22);
+  animation: seaWaveRoll 5s linear infinite;
+}
+
+.emaar-video-fallback::before {
+  top: 42%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(190, 245, 255, 0.55) 0%,
+    rgba(24, 154, 180, 0.35) 55%,
+    transparent 75%
+  );
+  animation-duration: 4.5s;
+}
+
+.emaar-video-fallback::after {
+  top: 52%;
+  background: rgba(255, 255, 255, 0.28);
+  animation-duration: 6.5s;
+  animation-direction: reverse;
+}
+
+/* Subtle Thin Divider Line */
+.emaar-intro-divider {
+  width: 0;
+  height: 1px;
+  margin: 1rem auto 1.35rem;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  animation: dividerExpand 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+}
+
+/* Welcome Typography */
+.emaar-welcome-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.emaar-welcome-title {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1rem, 2.2vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: subtitleFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
+}
+
+.emaar-welcome-tagline {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: clamp(0.7rem, 1.25vw, 0.9rem);
+  font-weight: 500;
+  letter-spacing: 0.36em;
+  padding-left: 0.36em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: subtitleFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1.65s forwards;
+}
+
+/* Skip Intro Button */
+.emaar-skip-btn {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 10;
+  background: rgba(10, 10, 10, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 0.55rem 1.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  opacity: 0;
+  animation: skipBtnAppear 0.6s ease 0.8s forwards;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease,
+              transform 0.2s ease;
+}
+
+.emaar-skip-btn:hover {
+  background: #b5121b;
+  border-color: #ff4d57;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.emaar-skip-btn:active {
+  transform: scale(0.97);
+}
+
+/* =========================================================
+   KEYFRAMES
+   ========================================================= */
+
+@keyframes introBgFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes textMaskReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dividerExpand {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: min(380px, 58vw);
+    opacity: 1;
+  }
+}
+
+@keyframes subtitleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes skipBtnAppear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes seaWaveRoll {
+  0% {
+    transform: translateX(-8%) rotate(0deg);
+  }
+  50% {
+    transform: translateX(8%) rotate(180deg);
+  }
+  100% {
+    transform: translateX(-8%) rotate(360deg);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .emaar-intro-content {
+    padding: 0 0.75rem;
+  }
+
+  .emaar-intro-overlay {
+    background: linear-gradient(
+      115deg,
+      #0a0a0a 0%,
+      #1a0709 35%,
+      #590a10 72%,
+      #a31018 100%
+    );
+  }
+
+  .emaar-welcome-title {
+    letter-spacing: 0.24em;
+    padding-left: 0.24em;
+  }
+
+  .emaar-welcome-tagline {
+    letter-spacing: 0.2em;
+    padding-left: 0.2em;
+  }
+
+  .emaar-skip-btn {
+    bottom: 1.5rem;
+    right: 50%;
+    transform: translateX(50%);
+    padding: 0.5rem 1.15rem;
+    font-size: 0.68rem;
+  }
+
+  .emaar-skip-btn:hover {
+    transform: translateX(50%) translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emaar-intro-overlay,
+  .emaar-video-text-wrapper,
+  .emaar-intro-divider,
+  .emaar-welcome-title,
+  .emaar-welcome-tagline,
+  .emaar-skip-btn {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .emaar-intro-divider {
+    width: min(380px, 58vw);
+  }
+
+  .emaar-intro-overlay {
+    transition: opacity 0.3s ease;
+  }
+}
